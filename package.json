@@ -1,43 +1,28 @@
 {
-  "name": "nexjs-mdx-blog",
-  "version": "0.1.0",
+  "name": "klimy-co",
   "private": true,
+  "packageManager": "pnpm@10.23.0",
+  "engines": { "node": "22.x" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint src tests next.config.mjs"
   },
   "dependencies": {
-    "@headlessui/react": "^2.2.4",
-    "@tailwindcss/postcss": "^4.1.8",
-    "@tailwindcss/typography": "^0.5.16",
-    "airtable": "^0.12.2",
-    "gray-matter": "^4.0.3",
-    "next": "^15.3.2",
-    "next-mdx-remote": "^5.0.0",
-    "react": "latest",
-    "react-dom": "latest",
-    "react-social-media-embed": "^2.5.18",
-    "react-syntax-highlighter": "^15.6.1",
-    "tailwindcss": "^4.1.8"
+    "next": "16.5.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
   },
   "devDependencies": {
     "@types/node": "^22.15.24",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@types/react-syntax-highlighter": "^15.5.13",
-    "eslint": "^9.27.0",
-    "eslint-config-next": "^15.3.2",
-    "postcss": "^8.5.4",
-    "typescript": "^5.8.3",
-    "webpack": "^5.99.9"
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.3",
+    "typescript": "5.9.3"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@tailwindcss/oxide",
-      "sharp",
-      "unrs-resolver"
-    ]
-  }
+  "pnpm": { "onlyBuiltDependencies": ["sharp", "unrs-resolver"] }
 }

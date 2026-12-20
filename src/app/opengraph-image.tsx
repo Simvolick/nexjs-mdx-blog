@@ -1,67 +1,36 @@
-import { ImageResponse } from 'next/og';
+import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-export const runtime = 'edge';
+export const alt = "Klim Yadrintsev — Facebook and Instagram ads";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
 
-export const alt = 'Klim Yadrintsev Blog - Productivity, Health & Personal Development';
-export const size = {
-  width: 1200,
-  height: 630,
-};
-
-export const contentType = 'image/png';
-
-export default async function Image() {
+export default async function Cover() {
+  const fonts = path.join(process.cwd(), "src/app/fonts");
+  const [normal, italic] = await Promise.all([
+    readFile(path.join(fonts, "instrument-serif-latin-400-normal.woff")),
+    readFile(path.join(fonts, "instrument-serif-latin-400-italic.woff")),
+  ]);
   return new ImageResponse(
-    (
-      <div
-        style={{
-          height: '100%',
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: '#1f2937',
-          fontSize: 32,
-          fontWeight: 600,
-        }}
-      >
-        <div
-          style={{
-            backgroundImage: 'linear-gradient(90deg, #3b82f6, #1d4ed8)',
-            backgroundClip: 'text',
-            color: 'transparent',
-            fontSize: 64,
-            fontWeight: 700,
-            marginBottom: 20,
-          }}
-        >
-          Klim Yadrintsev Blog
-        </div>
-        <div
-          style={{
-            color: '#e5e7eb',
-            fontSize: 28,
-            textAlign: 'center',
-            maxWidth: 800,
-            lineHeight: 1.4,
-          }}
-        >
-          Ecommerce Consulting for DTC Fashion Brands
-        </div>
-        <div
-          style={{
-            color: '#9ca3af',
-            fontSize: 20,
-            marginTop: 20,
-          }}
-        >
-          Expert insights and practical tips for better living
-        </div>
+    <div style={{
+      width: "100%", height: "100%", background: "#faf9f5", color: "#1d1c1a", padding: "58px 84px",
+      display: "flex", flexDirection: "column", justifyContent: "space-between", fontFamily: "Instrument",
+    }}>
+      <div style={{ display: "flex", fontSize: 54, justifyContent: "space-between" }}>
+        <span>Klim Yadrintsev</span><span>klimy.co</span>
       </div>
-    ),
+      <div style={{ display: "flex", flexDirection: "column", fontSize: 160, lineHeight: 1.01, letterSpacing: "-5px" }}>
+        <span>I run Facebook &amp;</span>
+        <span style={{ fontStyle: "italic", color: "#2045b5" }}>Instagram ads.</span>
+      </div>
+    </div>,
     {
       ...size,
-    }
+      fonts: [
+        { name: "Instrument", data: normal, style: "normal" },
+        { name: "Instrument", data: italic, style: "italic" },
+      ],
+    },
   );
-} 
+}
