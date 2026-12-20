@@ -32,17 +32,35 @@ test("portfolio, contact links and cases render without client scripts", () => {
   assert.match(html, /href="https:\/\/ig.me\/m\/klimyadrintsev"/);
   assert.match(html, /href="https:\/\/www.linkedin.com\/in\/klim-yadrintsev\/"/);
   assert.match(html, /instagram.com\/p\/DZPuBhEAIIB/);
-  assert.equal(html.match(/<details>/g)?.length, 3);
+  assert.equal(html.match(/<details /g)?.length, 4);
   assert.match(html, /7,009 link clicks/);
   assert.match(html, /719 plays/);
   assert.match(html, /ELYTS/);
   assert.doesNotMatch(html, /consulting|airtable|Airtable|ROAS|facebook\.com\/tr\?/i);
 });
 
-test("sharing image, portrait and both ad assets are publicly served", async () => {
+test("each case has a link, a visual and supporting details", () => {
+  const cases = [
+    ["allure-catalogue", "allure-catalogue.jpg", "Next catalogue image", "allure-tee.webp", "allure-shorts.webp", "5,202", "12% cheaper"],
+    ["allure-video", "allure-magda-butrym.jpg", "allure-detail.webp", "allure-portrait.webp", "698 came from Facebook", "Instagram Direct"],
+    ["elyts", "elyts-street.webp", "elyts-sport.webp", "Eight Facebook receipts", "17,476"],
+    ["hong-kong-badminton", "badminton-hong-kong.webp", "Ad concept", "Headline B", "rally, Dad.", "hongkongparkview.com/events/multipurpose-court/"],
+  ];
+  for (const [id, ...content] of cases) {
+    const section = html.split('<details id="' + id + '">')[1]?.split('</details>')[0];
+    assert.ok(section, id);
+    for (const phrase of ['<img ', 'href="#' + id + '"', ...content]) {
+      assert.ok(section.includes(phrase), id + " missing " + phrase);
+    }
+  }
+});
+
+test("sharing image, portrait and case images are publicly served", async () => {
   const preview = html.match(/property="og:image" content="https:\/\/www\.klimy\.co(\/[^"]+)"/)?.[1];
   assert.ok(preview);
-  await Promise.all([preview, "/klim.webp", "/allure-catalogue.jpg", "/allure-magda-butrym.jpg"].map(async path => {
+  await Promise.all([preview, "/klim.webp", "/allure-catalogue.jpg", "/allure-magda-butrym.jpg",
+    "/allure-tee.webp", "/allure-shorts.webp", "/allure-portrait.webp", "/allure-detail.webp",
+    "/elyts-street.webp", "/elyts-sport.webp", "/badminton-hong-kong.webp"].map(async path => {
     const response = await fetch(origin + path);
     assert.ok(response.ok, path);
     assert.match(response.headers.get("content-type"), /^image\//);

@@ -34,7 +34,7 @@ h1 { font-size: clamp(62px, 8.25vw, 101px); line-height: .96; letter-spacing: -.
 h1 em { color: var(--blue); letter-spacing: -.025em }
 p { font-size: 18px; letter-spacing: -.018em; line-height: 1.46; text-wrap: pretty; margin-bottom: 12px }
 .pitch p { max-width: min(94%, 465px) }
-.contact, .story a {
+.contact, .notes a {
   margin-top: 16px;
   color: var(--blue);
   font-size: 17px;
@@ -103,13 +103,163 @@ summary::-webkit-details-marker { display: none }
 }
 .plus::after { transform: rotate(90deg) }
 details[open] .plus { transform: rotate(45deg) }
-.story { margin: 0 0 24px var(--column); max-width: 535px }
-.story p { color: #46433d; font-size: 16px; line-height: 1.55 }
-.story a { font-size: 16px; margin-top: 0 }
+details { scroll-margin-top: 20px }
+details[open] .brand, details[open] .plus { color: var(--blue) }
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 8%;
+  align-items: start;
+  padding: 18px 0 46px;
+}
+.notes { max-width: 520px }
+.notes h3 {
+  margin: 0 0 20px;
+  font: 400 clamp(38px, 4.4vw, 55px)/1 var(--display), Georgia, serif;
+  letter-spacing: -.033em;
+  text-wrap: balance;
+}
+.notes h3 em { color: var(--blue) }
+.notes p, .plan {
+  color: #45413d;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.notes a {
+  margin: 0 20px 0 0;
+  display: inline-flex;
+  vertical-align: middle;
+  font-size: 15px;
+}
+.notes .copy {
+  margin-right: 0;
+  font-size: 14px;
+  color: var(--muted);
+  gap: 7px;
+  text-decoration: none;
+  font-weight: 400;
+}
+.copy:hover { color: var(--blue) }
+.copy:hover svg { transform: none }
+.art img { width: 100%; height: auto; display: block }
+.art figcaption, .notes .source, table caption {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: -.008em;
+  line-height: 1.45;
+}
+.art figcaption { width: 100%; margin-top: 10px }
+.catalogue { max-width: 385px }
+.strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.strip img { flex: 0 0 100%; scroll-snap-align: start }
+.catalogue .switch button { font-size: 19px }
+.catalogue .switch button:hover { border-color: var(--blue) }
+.video .reel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 7px;
+  align-items: stretch;
+  margin: 0;
+  width: 100%;
+  text-decoration: none;
+}
+.video .reel img { height: 100%; object-fit: cover; min-width: 0 }
+.video .reel img:first-child { grid-row: span 2 }
+.reel span {
+  position: absolute;
+  top: 50%;
+  left: 33%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #fffef4ed;
+  padding-left: 3px;
+  font-size: 20px;
+  transition: transform .24s ease;
+}
+.reel:hover span { transform: scale(1.09) }
+.spread {
+  display: flex;
+  align-items: center;
+  background: #e6e3db;
+  padding: 12% 6%;
+  aspect-ratio: 1 / 1.08;
+}
+.spread img {
+  flex: 0 0 52%;
+  width: 52%;
+  box-shadow: 0 3px 6px #20180914, 0 14px 22px #2018091c;
+  transition: transform .42s ease;
+}
+.spread img:first-child { transform: rotate(-6deg) translateY(-7%) }
+.spread img:last-child { transform: rotate(5deg) translateY(7%); margin-left: -4% }
+.spread:hover img { transform: rotate(0) }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  letter-spacing: -.018em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  margin: 22px 0;
+}
+table caption { caption-side: bottom; text-align: left; padding-top: 8px }
+th, td { padding: 8px 0; border-bottom: 1px solid var(--rule); font-weight: 400 }
+th:first-child { text-align: left; width: 43% }
+thead th { font-size: 13px; font-weight: 500; color: var(--muted) }
+.highlight { color: var(--blue) }
+.questions {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  font: 400 24px/1.16 var(--display), Georgia, serif;
+  letter-spacing: -.005em;
+  color: var(--blue);
+}
+.questions li { border-top: 1px solid var(--rule); padding: 10px 0 }
+.questions li:last-child { border-bottom: 1px solid var(--rule) }
+.poster { position: relative; container-type: inline-size; background: #12392e }
+.poster-type { position: absolute; inset: 6% 7%; color: #fffae7 }
+.poster-type span { font-size: 3.2cqw; font-weight: 500; letter-spacing: -.012em }
+.slogan {
+  margin: 4% 0 0 -.024em;
+  font: 400 15.5cqw/.91 var(--display), Georgia, serif;
+  letter-spacing: -.028em;
+}
+.switch { display: flex; gap: 2px }
+.switch button { justify-content: center; width: 44px; font-size: 16px; border: 1px solid var(--rule) }
+.switch button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: white }
+.plan { margin: 22px 0; letter-spacing: -.018em }
+.plan div { display: grid; grid-template-columns: 27% 1fr; border-top: 1px solid var(--rule); padding: 12px 0 }
+.plan div:last-child { border-bottom: 1px solid var(--rule) }
+.plan dt { font-weight: 500; color: var(--blue) }
+.plan dd { margin: 0 }
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(12px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .strip { scroll-behavior: smooth }
+  details[open] .story, .slogan { animation: unfold .44s cubic-bezier(.16,.76,.32,1) both }
+}
 @media (max-width: 950px) {
   main { width: 90% }
   .pitch p, .contact { font-size: 16px }
-  .work { --column: 20% }
+  .work { --column: 21% }
+  .story { gap: 5% }
+  .plan div { grid-template-columns: 30% 1fr }
   .topic { font-size: 16px }
   figcaption { width: 88% }
 }
@@ -123,7 +273,7 @@ details[open] .plus { transform: rotate(45deg) }
   h1 { font-size: min(14.5vw, 82px); margin-bottom: 22px; line-height: .99 }
   .pitch p { max-width: 100%; line-height: 1.45 }
   .contact { margin-top: 2px }
-  figure { width: min(96%, 345px) }
+  .intro figure { width: min(96%, 345px) }
   .photos span { padding: 7px }
   figcaption { margin-top: 4px; font-size: 13px }
   summary { grid-template-columns: 1fr auto 34px; padding: 15px 0 17px; row-gap: 5px }
@@ -131,9 +281,20 @@ details[open] .plus { transform: rotate(45deg) }
   .plus { grid-area: 1/3; width: 15px; margin-right: 1px }
   .brand { font-size: 29px }
   .topic { grid-area: 2/1/3/4; font-size: 15px; padding-right: 0 }
-  .story { margin: 0 0 16px }
-  .story p { font-size: 15px }
+  .story { grid-template-columns: 100%; gap: 24px; padding: 8px 0 24px }
+  .art { max-width: 390px }
+  .video .reel { gap: 5px }
+  .catalogue { max-width: 310px }
+  .notes p, .plan { font-size: 15px }
+  .notes h3 { font-size: clamp(32px, 10.3vw, 46px); margin-bottom: 16px }
+  .notes a { margin-right: 12px; font-size: 14px }
+  .notes .copy { font-size: 13px; gap: 5px }
+  table { font-size: clamp(12px, 3.6vw, 15px) }
+  thead th { font-size: 12px }
+  .questions { font-size: 22px }
+  .art figcaption, table caption, .notes .source { font-size: 12px }
+  .plan div { grid-template-columns: 31% 1fr }
 }
 @media (prefers-reduced-motion: reduce) {
-  .photos span, .plus, a svg { transition: none }
+  .photos span, .plus, a svg, .spread img, .reel span { transition: none }
 }
