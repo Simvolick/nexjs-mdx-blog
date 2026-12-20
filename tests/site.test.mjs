@@ -27,32 +27,49 @@ before(async () => {
 });
 after(() => server?.kill());
 
-test("portfolio, contact links and cases render without client scripts", () => {
-  assert.match(html, /<h1[^>]*>I run Facebook/);
-  assert.match(html, /href="https:\/\/ig.me\/m\/klimyadrintsev"/);
-  assert.match(html, /href="https:\/\/www.linkedin.com\/in\/klim-yadrintsev\/"/);
-  assert.match(html, /instagram.com\/p\/DZPuBhEAIIB/);
-  assert.equal(html.match(/<details /g)?.length, 4);
-  assert.match(html, /7,009 link clicks/);
-  assert.match(html, /719 plays/);
-  assert.match(html, /ELYTS/);
-  assert.doesNotMatch(html, /consulting|airtable|Airtable|ROAS|facebook\.com\/tr\?/i);
+test("the homepage shows results with every case closed", () => {
+  assert.match(html, /<h1[^>]*>Facebook &amp;<br\s*\/>Instagram ads/);
+  assert.ok(html.includes('href="https://ig.me/m/klimyadrintsev"'));
+  assert.ok(html.includes('href="https://www.linkedin.com/in/klim-yadrintsev/"'));
+  const items = Array.from(html.matchAll(/<details id="([^"]+)"><summary>(.*?)<\/summary>/gs));
+  assert.deepEqual(items.map(item => item[1]), ["elyts", "allure-video", "allure-catalogue", "hong-kong-badminton"]);
+  const visible = [
+    ["ELYTS", "$1M+", "≈5%", "$1M annual ad budget", "cost per sale"],
+    ["Magda Butrym", "10×", ">10<", "Sales"],
+    ["+129%", "12,438", "Instagram", "Facebook"],
+    ["Hong Kong Parkview", "Badminton", "WhatsApp", "CRM"],
+  ];
+  items.forEach(([, id, summary], index) => {
+    for (const phrase of [...visible[index], "<img ", "View case"]) {
+      assert.ok(summary.includes(phrase), id + " missing " + phrase);
+    }
+  });
+  assert.doesNotMatch(html, /consulting|airtable|Ad concept|rally, Dad|175\.37|Eight Facebook receipts|719 plays|facebook\.com\/tr\?/i);
 });
 
-test("each case has a link, a visual and supporting details", () => {
+test("each case has a share link and a specific account of the work", () => {
   const cases = [
-    ["allure-catalogue", "allure-catalogue.jpg", "Next catalogue image", "allure-tee.webp", "allure-shorts.webp", "5,202", "12% cheaper"],
-    ["allure-video", "allure-magda-butrym.jpg", "allure-detail.webp", "allure-portrait.webp", "698 came from Facebook", "Instagram Direct"],
-    ["elyts", "elyts-street.webp", "elyts-sport.webp", "Eight Facebook receipts", "17,476"],
-    ["hong-kong-badminton", "badminton-hong-kong.webp", "Ad concept", "Headline B", "rally, Dad.", "hongkongparkview.com/events/multipurpose-court/"],
+    ["elyts", "cost per acquisition (CPA)", "ELYTS · Summer 2020", "elyts-tailoring.webp"],
+    ["allure-video", "Instagram Direct", "instagram.com/p/DZPuBhEAIIB/", "acquisition", "10"],
+    ["allure-catalogue", "24 Jul – 19 Dec 2026", "28.86", "12.59"],
+    ["hong-kong-badminton", "WhatsApp", "CRM", "hongkongparkview.com/events/multipurpose-court/"],
   ];
   for (const [id, ...content] of cases) {
     const section = html.split('<details id="' + id + '">')[1]?.split('</details>')[0];
     assert.ok(section, id);
-    for (const phrase of ['<img ', 'href="#' + id + '"', ...content]) {
+    for (const phrase of ['href="#' + id + '"', ...content]) {
       assert.ok(section.includes(phrase), id + " missing " + phrase);
     }
   }
+  assert.equal(html.match(/<dialog /g)?.length, 3);
+});
+
+test("catalogue comparison uses unrounded rates across the two placements", () => {
+  const instagram = 6042 / 209366;
+  const facebook = 6396 / 507976;
+  assert.ok(html.includes("+" + Math.round((instagram / facebook - 1) * 100) + "%"));
+  assert.ok(html.includes((6042 + 6396).toLocaleString("en-US")));
+  for (const rate of [instagram, facebook]) assert.ok(html.includes((rate * 1000).toFixed(2)));
 });
 
 test("sharing image, portrait and case images are publicly served", async () => {
@@ -60,7 +77,7 @@ test("sharing image, portrait and case images are publicly served", async () => 
   assert.ok(preview);
   await Promise.all([preview, "/klim.webp", "/allure-catalogue.jpg", "/allure-magda-butrym.jpg",
     "/allure-tee.webp", "/allure-shorts.webp", "/allure-portrait.webp", "/allure-detail.webp",
-    "/elyts-street.webp", "/elyts-sport.webp", "/badminton-hong-kong.webp"].map(async path => {
+    "/elyts-street.webp", "/elyts-tailoring.webp", "/elyts-sport.webp", "/badminton-hong-kong.webp"].map(async path => {
     const response = await fetch(origin + path);
     assert.ok(response.ok, path);
     assert.match(response.headers.get("content-type"), /^image\//);

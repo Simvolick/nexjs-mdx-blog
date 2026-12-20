@@ -1,132 +1,178 @@
 import Image from "next/image";
-import { Catalogue } from "./catalogue";
+import { Gallery, type Photo } from "./gallery";
 import { Case } from "./case";
-import { Badminton } from "./badminton";
-import { Prints } from "./prints";
+
+export const dynamic = "force-static";
 
 const instagram = "https://www.instagram.com/klimyadrintsev/";
 const linkedin = "https://www.linkedin.com/in/klim-yadrintsev/";
-export const dynamic = "force-static";
+const contact = "https://ig.me/m/klimyadrintsev";
+
+const looks: Photo[] = [
+  { src: "/elyts-street.webp", width: 358, height: 576, alt: "White tunic and cropped denim from the ELYTS collection." },
+  { src: "/elyts-tailoring.webp", width: 358, height: 540, alt: "A summer blazer from ELYTS." },
+  { src: "/elyts-sport.webp", width: 360, height: 558, alt: "The ELYTS denim look." },
+];
+
+const film: Photo[] = [
+  { src: "/allure-magda-butrym.jpg", width: 1080, height: 1920, alt: "The Magda Butrym dress at the marina." },
+  { src: "/allure-portrait.webp", width: 420, height: 747, alt: "Portrait from the Allure ad." },
+  { src: "/allure-detail.webp", width: 420, height: 747, alt: "A close-up of the gloves and gathered fabric." },
+];
+
+const collection: Photo[] = [
+  { src: "/allure-catalogue.jpg", width: 768, height: 1109, alt: "Sporty & Rich look used for the opening card." },
+  { src: "/allure-tee.webp", width: 768, height: 1109, alt: "T-shirt from the Allure catalogue." },
+  { src: "/allure-shorts.webp", width: 768, height: 1109, alt: "Shorts from the Allure catalogue." },
+];
 
 function Arrow() {
   return <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-    <path d="M3 13 13 3M3.5 3H13v9.5" stroke="currentColor" fill="none" strokeWidth="1.45" />
+    <path d="M3 13 13 3M3.5 3H13v9.5" stroke="currentColor" fill="none" strokeWidth="1.55" />
   </svg>;
+}
+
+function Metric({ value, label }: { value: string; label: string }) {
+  return <span className="metric"><strong>{value}</strong><span>{label}</span></span>;
 }
 
 export default function Home() {
   return (
     <main>
       <header>
-        <div className="identity">
-          <Image unoptimized src="/klim.webp" width="44" height="44" alt="" />
+        <a className="identity" href={instagram}>
+          <Image unoptimized src="/klim.webp" width={44} height={44} alt="" />
           Klim Yadrintsev
-        </div>
-        <nav aria-label="Profiles">
-          <a href={instagram}>Instagram <Arrow /></a>
-          <a href={linkedin}>LinkedIn <Arrow /></a>
+        </a>
+        <nav aria-label="Contact">
+          <a className="social" href={linkedin}>LinkedIn <Arrow /></a>
+          <a className="contact" href={contact}>Let’s talk <Arrow /></a>
         </nav>
       </header>
 
       <section className="intro" aria-labelledby="headline">
-        <div className="pitch">
-          <h1 id="headline">I run Facebook &amp;<br /><em>Instagram ads.</em></h1>
-          <p>After 15 years in fashion retail, I help small and mid-sized businesses find new customers.</p>
-          <p>We start with what you can afford to pay for a customer. I write the ads, run the tests and check in every week to see who actually bought.</p>
-          <a className="contact" href="https://ig.me/m/klimyadrintsev">Message me on Instagram <Arrow /></a>
-        </div>
-        <Prints />
+        <h1 id="headline">Facebook &amp;<br />Instagram ads<span>.</span></h1>
+        <p>I spent 15 years in fashion retail, eight of them running ELYTS. Now I run Meta ads for other founders.</p>
       </section>
 
-      <section className="work" aria-labelledby="work">
-        <h2 id="work">Selected work</h2>
-        <Case id="allure-catalogue" brand="Allure" topic="7,009 link clicks from one Instagram catalogue ad" date="Aug–Nov 2026"
-          visual={<Catalogue />}>
-          <h3>The cost of <em>a visit.</em></h3>
-          <p>For Allure, a boutique in Saint-Jean-Cap-Ferrat, I opened the carousel with a full Sporty &amp; Rich look. A swipe brought up individual pieces from the live catalogue, each with a brand, a price and a link to shop.</p>
-          <p>Clicks cost less on Facebook. But for every 100 link clicks, Meta counted 56 landing page views on Facebook and 74 on Instagram.</p>
-          <table>
-            <caption>Meta Ads · 1 Aug – 30 Nov 2026 · USD</caption>
-            <thead>
-              <tr><th scope="col">Same ad</th><th scope="col">Instagram</th><th scope="col">Facebook</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Spend</th><td>$1,238.69</td><td>$1,558.26</td></tr>
-              <tr><th scope="row">Link clicks</th><td>7,009</td><td>10,300</td></tr>
-              <tr><th scope="row">Cost per click</th><td>$0.18</td><td>$0.15</td></tr>
-              <tr><th scope="row">Landing page views</th><td>5,202</td><td>5,740</td></tr>
-              <tr className="highlight"><th scope="row">Cost per page view</th><td>$0.24</td><td>$0.27</td></tr>
-            </tbody>
-          </table>
-          <p>That made each landing page view 12% cheaper on Instagram.</p>
-          <a href="https://alluresjcf.com/">Visit the boutique <Arrow /></a>
-        </Case>
-        <Case id="allure-video" brand="Allure" topic="From a Magda Butrym dress to Instagram DMs" date="Jun 2026"
+      <section className="work" aria-label="Case studies">
+        <Case id="elyts" brand="ELYTS" category="Fashion retail"
+          result={<>
+            <Metric value="$1M+" label="Total ad spend" />
+            <Metric value="≈5%" label="Of revenue spent on ads" />
+          </>}
+          line="I founded ELYTS and managed a $1M annual ad budget. We tracked cost per sale."
           visual={
-            <figure className="art video">
-              <a className="reel" href="https://www.instagram.com/p/DZPuBhEAIIB/" aria-label="Watch the Allure ad on Instagram">
-                <Image unoptimized src="/allure-magda-butrym.jpg" width={1080} height={1920}
-                  alt="A white Magda Butrym dress at the marina." />
-                <Image unoptimized src="/allure-portrait.webp" width={420} height={747} alt="The portrait shot from the same ad." />
-                <Image unoptimized src="/allure-detail.webp" width={420} height={747} alt="A close-up of the gloves and the gathered fabric." />
-                <span aria-hidden="true">▶</span>
-              </a>
-              <figcaption>Magda Butrym · Stills from the 24-second ad</figcaption>
-            </figure>
+            <span className="looks">
+              {looks.map(photo => (
+                <span key={photo.src}><Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" /></span>
+              ))}
+            </span>
           }>
-          <h3>“Can I try it <em>at the boutique?”</em></h3>
-          <p>In 24 seconds you see the whole dress, right down to the folds in the fabric. I wanted shoppers to be able to ask the boutique about it while the dress was still on screen.</p>
-          <p>I set up the ad to open Instagram Direct with three questions a shopper could send in one tap.</p>
-          <ul className="questions">
-            <li>Can I find Magda Butrym in your physical stores?</li>
-            <li>Do you offer international shipping?</li>
-            <li>What is the return policy?</li>
-          </ul>
-          <p>Of the 719 plays that reached the end, 698 came from Facebook. Even there, the button led straight to Instagram, so Allure could answer everyone in one inbox.</p>
-          <p className="source">Meta Ads · June 2026 · 12,859 people reached across both platforms</p>
-          <a href="https://www.instagram.com/p/DZPuBhEAIIB/">Watch on Instagram <Arrow /></a>
+          <div className="context">
+            <h2>Founder &amp; CEO</h2>
+            <p>ELYTS · 2015–2023</p>
+            <a href="https://elyts.ru/">Visit ELYTS <Arrow /></a>
+            <Gallery photos={looks} title="ELYTS · Summer 2020" />
+          </div>
+          <div>
+            <h2>What we tested</h2>
+            <p>We tested Facebook retargeting on past visitors and tracked what they did when they came back, from saving an item to placing an order.</p>
+          </div>
+          <div>
+            <h2>How we measured it</h2>
+            <p>Our cost per acquisition (CPA) was ad spend divided by completed sales. Across ELYTS, about $5 of every $100 in revenue went to ads.</p>
+          </div>
         </Case>
-        <Case id="elyts" brand="ELYTS" topic="Bringing shoppers back with Facebook retargeting" date="Jun–Jul 2020"
+
+        <Case id="allure-video" brand="Allure" category="Magda Butrym"
+          result={<>
+            <Metric value="10" label="Sales" />
+            <Metric value="10×" label="Return on ad spend" />
+          </>}
+          line="We used a 24-second video of the dress to bring shoppers into Allure’s Instagram inbox."
           visual={
-            <figure className="art archive">
-              <div className="spread">
-                <Image unoptimized src="/elyts-street.webp" width={358} height={576} alt="ELYTS Street Casual, long white shirt and cropped jeans." />
-                <Image unoptimized src="/elyts-sport.webp" width={360} height={558} alt="ELYTS Sport Casual, matching denim jacket and shorts." />
-              </div>
-              <figcaption>ELYTS archive · Summer lookbook, June 2020</figcaption>
-            </figure>
+            <span className="film">
+              {film.map(photo => (
+                <span key={photo.src}><Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} /></span>
+              ))}
+            </span>
           }>
-          <h3>What brought <em>shoppers back?</em></h3>
-          <p>I founded ELYTS and ran it for eight years. Facebook worked particularly well for bringing people back after they’d spent time looking through the collection.</p>
-          <p>From 23 June to 3 July 2020, I ran a ten-day A/B test for past site visitors. We followed what happened after they came back, from viewing a piece and saving it to a wishlist through to cart, checkout and purchase.</p>
-          <table>
-            <caption>Eight Facebook receipts · 23 Jun – 2 Jul 2020 · USD</caption>
-            <thead>
-              <tr><th scope="col">Retargeting</th><th scope="col">Version A</th><th scope="col">Version B</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Spend</th><td>$175.37</td><td>$174.43</td></tr>
-              <tr><th scope="row">Impressions</th><td>17,160</td><td>17,476</td></tr>
-              <tr><th scope="row">Cost per 1,000</th><td>$10.22</td><td>$9.98</td></tr>
-            </tbody>
-          </table>
-          <p>Version B bought 316 more impressions for 94 cents less. To decide where to spend the next dollar, I’d compare the cost per order after taking returns into account.</p>
-          <a href="https://elyts.ru/">Visit ELYTS <Arrow /></a>
+          <div className="context">
+            <h2>Video ad</h2>
+            <p>Allure · June 2026</p>
+            <a href="https://www.instagram.com/p/DZPuBhEAIIB/">Watch the film <Arrow /></a>
+            <Gallery photos={film} title="Magda Butrym · Film stills" />
+          </div>
+          <div>
+            <h2>From the ad to the boutique</h2>
+            <p>We ran the film on Facebook and Instagram. Both opened Instagram Direct with a choice of questions about stock, shipping or returns.</p>
+          </div>
+          <div>
+            <h2>Sales and acquisition costs</h2>
+            <p>For every $100 in sales revenue from the campaign, we spent $10 on customer acquisition.</p>
+          </div>
         </Case>
-        <Case id="hong-kong-badminton" brand="Badminton" topic="A first rally at Hong Kong Parkview" date="Ad concept"
-          visual={<Badminton />}>
-          <h3>Who books <em>the court?</em></h3>
-          <p>Hong Kong Parkview can set up its multi-purpose court in Tai Tam for junior badminton on request. It’s an easy detail to miss if you’re a parent looking for something to do after school.</p>
-          <p>I’d test two Instagram ads for member families. One leads with a child asking to keep playing. The other offers an after-school plan. I’d keep the image, audience and budget the same and change just the headline.</p>
-          <dl className="plan">
-            <div><dt>In the ad</dt><dd>Show how to request the junior court and mention that rackets are available to hire.</dd></div>
-            <div><dt>On WhatsApp</dt><dd>Give parents a ready-to-send question. “Is the junior court free after school on Thursday?”</dd></div>
-            <div><dt>At reception</dt><dd>Tag each enquiry by ad. Compare the cost per family that paid and played, then check who booked a second game.</dd></div>
-          </dl>
-          <p className="source">Independent campaign concept · Illustrative artwork</p>
-          <a href="https://hongkongparkview.com/events/multipurpose-court/">Parkview court details <Arrow /></a>
+
+        <Case id="allure-catalogue" brand="Allure" category="Catalogue ads"
+          result={<>
+            <Metric value="+129%" label="Visits per 1,000 impressions" />
+            <Metric value="12,438" label="Total landing page views" />
+          </>}
+          line="The same ad brought 29 visits per 1,000 impressions on Instagram and 13 on Facebook."
+          visual={
+            <span className="collection">
+              {collection.map(photo => (
+                <span key={photo.src}><Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} /></span>
+              ))}
+            </span>
+          }>
+          <div className="context">
+            <h2>Meta Ads</h2>
+            <p>24 Jul – 19 Dec 2026</p>
+            <a href="https://alluresjcf.com/">Visit Allure <Arrow /></a>
+            <Gallery photos={collection} title="Allure · Opening look and catalogue examples" />
+          </div>
+          <div>
+            <h2>One look, then the pieces</h2>
+            <p>We opened with a Sporty &amp; Rich outfit. Shoppers could swipe to see individual products, prices and links to the shop.</p>
+          </div>
+          <div className="comparison">
+            <h2>Landing page views per 1,000 impressions</h2>
+            <div><span>Instagram</span><i /><b>28.86</b></div>
+            <div><span>Facebook</span><i /><b>12.59</b></div>
+          </div>
+        </Case>
+
+        <Case id="hong-kong-badminton" brand="Hong Kong Parkview" category="Badminton"
+          result={<span className="route">WhatsApp <span aria-hidden="true">→</span> CRM</span>}
+          line="We sent badminton enquiries straight to WhatsApp and improved follow-up in the club’s CRM."
+          visual={
+            <span className="court">
+              <Image unoptimized src="/badminton-hong-kong.webp" width={1122} height={1402} alt="Illustration of a badminton player returning a shot on a green court." />
+            </span>
+          }>
+          <div className="context">
+            <h2>Lead generation</h2>
+            <p>Tai Tam · Hong Kong</p>
+            <p className="image-note">Badminton illustration</p>
+            <a href="https://hongkongparkview.com/events/multipurpose-court/">View the court <Arrow /></a>
+          </div>
+          <div>
+            <h2>Click-to-WhatsApp ads</h2>
+            <p>We set up the Meta ads so players could tap once to ask Parkview about the court on WhatsApp.</p>
+          </div>
+          <div>
+            <h2>After the first message</h2>
+            <p>We adjusted how the team tracked new enquiries in the CRM and followed up with players after the first chat.</p>
+          </div>
         </Case>
       </section>
+
+      <footer>
+        <a className="talk" href={contact}>Message me on Instagram <Arrow /></a>
+        <a href={linkedin}>LinkedIn <Arrow /></a>
+      </footer>
     </main>
   );
 }
