@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./style.css";
+import "./offer.css";
 
 const manrope = localFont({
-  src: "./fonts/manrope.woff2",
+  src: "../fonts/manrope.woff2",
   weight: "200 800",
   display: "swap",
 });
 
-const title = "Klim Yadrintsev — Facebook & Instagram Ads";
+const title = "Klim Yadrintsev | Facebook & Instagram Ads";
 const description = "I founded ELYTS and managed a $1M annual ad budget. See my Meta ads work for ELYTS, Allure and Hong Kong Parkview.";
 export const metadata: Metadata = {
   title,

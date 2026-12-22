@@ -13,7 +13,11 @@ before(async () => {
   probe.close();
   await once(probe, "close");
   origin = "http://127.0.0.1:" + port;
-  server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)], { stdio: "inherit" });
+  server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)], {
+    stdio: "inherit",
+    // Tests must never deliver to a real webhook.
+    env: { ...process.env, LEAD_WEBHOOK_URL: "" },
+  });
   for (let attempt = 0; attempt < 80; attempt++) {
     if (server.exitCode !== null) break;
     const response = await fetch(origin).catch(() => null);
@@ -86,9 +90,69 @@ test("sharing image, portrait and case images are publicly served", async () => 
 });
 
 test("previous URLs lead to the new site", async () => {
-  await Promise.all(["/blog", "/blog/ecommerce-consulting", "/bio", "/landing/free-resources"].map(async path => {
+  const moves = [
+    ["/blog", 308, "/magazine"],
+    ["/blog/ecommerce-consulting", 308, "/magazine/fashion-ecommerce-consultant"],
+    ["/bio", 308, "/klim-yadrintsev"],
+    ["/blog/any-other-post", 307, "/"],
+    ["/landing/free-resources", 307, "/"],
+  ];
+  await Promise.all(moves.map(async ([path, status, target]) => {
     const response = await fetch(origin + path, { redirect: "manual" });
-    assert.equal(response.status, 307);
-    assert.equal(new URL(response.headers.get("location"), origin).href, origin + "/");
+    assert.equal(response.status, status, path);
+    assert.equal(new URL(response.headers.get("location"), origin).pathname, target, path);
   }));
+});
+
+const pages = async () => {
+  const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
+  const paths = Array.from(sitemap.matchAll(/<loc>https:\/\/www\.klimy\.co([^<]*)<\/loc>/g), match => match[1] || "/");
+  return Promise.all(paths.map(async path => {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200, path);
+    return { path, html: (await response.text()).split("<script>self.__next_f")[0] };
+  }));
+};
+const text = html => html.replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
+
+test("every indexed page has its own title, description, canonical and working links", async () => {
+  const all = await pages();
+  assert.ok(all.length >= 14);
+  const titles = new Set(), links = new Set(), images = new Set();
+  for (const { path, html } of all) {
+    const title = text(html.match(/<title>(.*?)<\/title>/)?.[1] ?? "");
+    const description = text(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
+    assert.ok(title && title.length <= 62, path + ": " + title);
+    assert.ok(!titles.has(title), "Repeated title: " + title);
+    titles.add(title);
+    assert.ok(description.length >= 50 && description.length <= 165, path + ": description of " + description.length);
+    assert.equal(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1].replace("https://www.klimy.co", "") || "/", path);
+    assert.equal(html.match(/<h1[\s>]/g)?.length, 1, path + " h1");
+    assert.doesNotMatch(html, /noindex/, path);
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json);
+    for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#]*)/g)) links.add(href);
+    for (const [, src] of html.matchAll(/<img [^>]*src="(\/[^"]+)"/g)) images.add(text(src));
+  }
+  await Promise.all([...links, ...images].map(async target => assert.ok((await fetch(origin + target)).ok, target)));
+});
+
+test("every story sells the service and names its author", async () => {
+  const stories = (await pages()).filter(({ path }) => /^\/magazine\/(?!topic)./.test(path));
+  assert.ok(stories.length >= 7);
+  for (const { path, html } of stories) {
+    assert.ok(html.match(/href="\/apply"/g).length >= 3, path + " needs a header, mid-story and closing call to action");
+    assert.ok(html.includes('class="offer-box"') && html.includes('class="plug"'), path);
+    assert.ok(html.includes('"@type":"BlogPosting"') && html.includes("/klim-yadrintsev#person"), path);
+    const image = html.match(/property="og:image" content="https:\/\/www\.klimy\.co([^"]+)"/)?.[1];
+    assert.ok((await fetch(origin + image)).ok, path + " og:image");
+  }
+});
+
+test("the enquiry endpoint never claims to have saved a lead it dropped", async () => {
+  const send = body => fetch(origin + "/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+  assert.equal((await send("not json")).status, 400);
+  assert.equal((await send(JSON.stringify({ name: "Test", email: "nope" }))).status, 400);
+  const response = await send(JSON.stringify({ name: "Test", email: "test@example.com" }));
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { saved: false });
 });

@@ -1,0 +1,38 @@
+export const SITE = "https://www.klimy.co";
+export const MAGAZINE = "Klimy Magazine";
+export const AUTHOR = "Klim Yadrintsev";
+export const AUTHOR_PATH = "/klim-yadrintsev";
+export const BOOKING = "https://calendly.com/klimyadrintsev/meeting";
+export const INSTAGRAM_DM = "https://ig.me/m/klimyadrintsev";
+/** The one offer, worded the same everywhere. */
+export const CALL = "Book your free 30-minute call";
+export const CALL_GIFT = "You get a full strategy for your ads.";
+export const START = "Start working with me";
+
+export const PROFILES = [
+  "https://www.linkedin.com/in/klim-yadrintsev/",
+  "https://www.instagram.com/klimyadrintsev/",
+];
+
+export const person = {
+  "@type": "Person",
+  "@id": `${SITE}${AUTHOR_PATH}#person`,
+  name: AUTHOR,
+  url: `${SITE}${AUTHOR_PATH}`,
+  image: `${SITE}/klim.webp`,
+  jobTitle: "Meta ads consultant",
+  sameAs: PROFILES,
+};
+
+export const publisher = {
+  "@type": "Organization",
+  "@id": `${SITE}/#organization`,
+  name: MAGAZINE,
+  url: `${SITE}/magazine`,
+  logo: `${SITE}/icon.svg`,
+  founder: { "@id": person["@id"] },
+};
+
+/** Serialise JSON-LD so article text can never close the script tag. */
+export const jsonLd = (data: object) =>
+  JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c");

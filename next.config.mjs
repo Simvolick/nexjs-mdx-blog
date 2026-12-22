@@ -1,11 +1,17 @@
+import createMDX from "@next/mdx";
+
 /** @type {import('next').NextConfig} */
 const config = {
   poweredByHeader: false,
   devIndicators: false,
   redirects() {
-    return ["/bio", "/blog/:path*", "/landing/:path*"].map((source) => ({
-      source, destination: "/", permanent: false,
-    }));
+    return [
+      // The old consulting post earned most of the previous site's search impressions.
+      { source: "/blog/ecommerce-consulting", destination: "/magazine/fashion-ecommerce-consultant", permanent: true },
+      { source: "/bio", destination: "/klim-yadrintsev", permanent: true },
+      { source: "/blog", destination: "/magazine", permanent: true },
+      ...["/blog/:path+", "/landing/:path*"].map((source) => ({ source, destination: "/", permanent: false })),
+    ];
   },
   headers() {
     return [{
@@ -18,4 +24,9 @@ const config = {
     }];
   },
 };
-export default config;
+
+const withMDX = createMDX({
+  options: { remarkPlugins: ["remark-gfm"], rehypePlugins: ["rehype-slug"] },
+});
+
+export default withMDX(config);

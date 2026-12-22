@@ -2,21 +2,30 @@
   "name": "klimy-co",
   "private": true,
   "packageManager": "pnpm@10.23.0",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
-    "lint": "eslint src tests next.config.mjs"
+    "lint": "eslint src tests next.config.mjs",
+    "check:copy": "node tools/copy-check.mjs"
   },
   "dependencies": {
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "16.5.3",
     "next": "16.5.3",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@types/mdx": "^2.0.14",
     "@types/node": "^22.15.24",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
@@ -24,5 +33,10 @@
     "eslint-config-next": "16.5.3",
     "typescript": "5.9.3"
   },
-  "pnpm": { "onlyBuiltDependencies": ["sharp", "unrs-resolver"] }
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "unrs-resolver"
+    ]
+  }
 }

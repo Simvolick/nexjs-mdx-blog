@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Gallery, type Photo } from "./gallery";
 import { Case } from "./case";
 
@@ -44,15 +45,16 @@ export default function Home() {
           <Image unoptimized src="/klim.webp" width={44} height={44} alt="" />
           Klim Yadrintsev
         </a>
-        <nav aria-label="Contact">
+        <nav aria-label="Main">
+          <Link className="read-link" href="/magazine">Magazine</Link>
           <a className="social" href={linkedin}>LinkedIn <Arrow /></a>
-          <a className="contact" href={contact}>Let’s talk <Arrow /></a>
+          <Link className="contact" href="/apply">Book a call</Link>
         </nav>
       </header>
 
       <section className="intro" aria-labelledby="headline">
         <h1 id="headline">Facebook &amp;<br />Instagram ads<span>.</span></h1>
-        <p>I spent 15 years in fashion retail, eight of them running ELYTS. Now I run Meta ads for other founders.</p>
+        <p>I spent 15 years in fashion retail, eight of them running ELYTS. Now I run Meta ads for other business owners.</p>
       </section>
 
       <section className="work" aria-label="Case studies">
@@ -105,7 +107,7 @@ export default function Home() {
             <Gallery photos={film} title="Magda Butrym · Film stills" />
           </div>
           <div>
-            <h2>From the ad to the boutique</h2>
+            <h2>Where the ad sent people</h2>
             <p>We ran the film on Facebook and Instagram. Both opened Instagram Direct with a choice of questions about stock, shipping or returns.</p>
           </div>
           <div>
@@ -134,7 +136,7 @@ export default function Home() {
             <Gallery photos={collection} title="Allure · Opening look and catalogue examples" />
           </div>
           <div>
-            <h2>One look, then the pieces</h2>
+            <h2>How the ad worked</h2>
             <p>We opened with a Sporty &amp; Rich outfit. Shoppers could swipe to see individual products, prices and links to the shop.</p>
           </div>
           <div className="comparison">
@@ -163,13 +165,14 @@ export default function Home() {
             <p>We set up the Meta ads so players could tap once to ask Parkview about the court on WhatsApp.</p>
           </div>
           <div>
-            <h2>After the first message</h2>
+            <h2>Following up enquiries</h2>
             <p>We adjusted how the team tracked new enquiries in the CRM and followed up with players after the first chat.</p>
           </div>
         </Case>
       </section>
 
       <footer>
+        <Link href="/facebook-ads-agency">How I work <Arrow /></Link>
         <a className="talk" href={contact}>Message me on Instagram <Arrow /></a>
         <a href={linkedin}>LinkedIn <Arrow /></a>
       </footer>
