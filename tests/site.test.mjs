@@ -156,3 +156,9 @@ test("the contact page offers a call and a message", async () => {
     assert.doesNotMatch(page, /<form|mailto:"/, path);
   }
 });
+
+test("only the daily job can call the IndexNow route, and tests never send anything", async () => {
+  assert.equal((await fetch(origin + "/api/indexnow")).status, 404);
+  const answer = await fetch(origin + "/api/indexnow", { headers: { "User-Agent": "vercel-cron/1.0" } });
+  assert.equal((await answer.json()).sent, false);
+});

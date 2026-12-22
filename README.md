@@ -52,6 +52,6 @@ pnpm test
 
 Vercel builds production from `main`. This repository is public, so drafts pushed to any branch can be read by anyone. The old consulting post redirects to `/magazine/fashion-ecommerce-consultant`; keep that redirect because the old address still has search history.
 
-After each production deployment, `.github/workflows/indexnow.yml` sends the pages that changed to Bing and the other IndexNow search engines. There is nothing to do by hand. To send every page again, run the IndexNow workflow from the Actions tab or `pnpm indexnow --all`. The key file in `public/` proves ownership, so keep its name and content.
+Vercel calls `/api/indexnow` every morning (`vercel.json`). It sends the articles whose `published` or `updated` date is today or yesterday to Bing and the other IndexNow search engines, so those dates have to be right. The key file in `public/` proves ownership: keep its name and content.
 
 Keep case figures scoped to the specific placement and dates. Separate store sales from platform-reported events. Use the unrounded platform rates for the catalogue comparison. ELYTS ad spend as a percentage of revenue and its cost per acquisition are separate measures.

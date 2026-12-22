@@ -11,9 +11,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
-    "lint": "eslint src tests tools next.config.mjs",
-    "check:copy": "node tools/copy-check.mjs",
-    "indexnow": "node tools/indexnow.mjs"
+    "lint": "eslint src tests next.config.mjs",
+    "check:copy": "node tools/copy-check.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
