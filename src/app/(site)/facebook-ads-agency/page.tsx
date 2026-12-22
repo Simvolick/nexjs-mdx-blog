@@ -68,7 +68,7 @@ export default function Agency() {
       <section className="split">
         <h2>How it starts</h2>
         <ol className="steps">
-          <li><h3>Tell me about the business</h3><p>There’s a short form where you say what you sell, what you spend on ads and what is going wrong.</p></li>
+          <li><h3>Tell me about the business</h3><p>Book a call or message me on Instagram. Say what you sell, what you spend on ads and what is going wrong.</p></li>
           <li><h3>We talk for 30 minutes</h3><p>You share your screen and we go through the ad account, your margin, your returns and what a sale costs you.</p></li>
           <li><h3>You get a full strategy</h3><p>It says which ads to stop, and what to test first and with how much money. You can use it whether or not you hire me.</p></li>
           <li><h3>We start only if the sums work</h3><p>If I don’t think ads can pay for themselves yet, I won’t offer to run them.</p></li>

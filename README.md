@@ -3,7 +3,7 @@
 [klimy.co](https://www.klimy.co/) sells Klim’s Facebook and Instagram advertising work to owners of small and medium businesses. It has three parts:
 
 - **Portfolio** (`/`): case studies that open in place.
-- **Funnel**: `/facebook-ads-agency` explains the service, `/apply` collects an enquiry in two steps and then opens Calendly. `/apply?start=1` is the same form for people who are ready to start. The offer wording lives in `src/content/site.ts`.
+- **Funnel**: `/facebook-ads-agency` explains the service, `/apply` offers a Calendly call or an Instagram message. It also shows an email link once `EMAIL` is set in `src/content/site.ts`. Articles link straight to Calendly and pass their slug as `utm_campaign`, so each booking shows which article it came from. The offer wording lives in `src/content/site.ts`.
 - **Klimy Magazine** (`/magazine`): signed articles written for search and Google Discover. Every story carries two service blocks.
 
 The portfolio and funnel live in `src/app/(site)`, the magazine in `src/app/(magazine)`. Each group has its own root layout and stylesheet.
@@ -16,8 +16,6 @@ Use Node 22 and pnpm 10.23.0.
 pnpm install --frozen-lockfile
 pnpm dev
 ```
-
-`LEAD_WEBHOOK_URL` is optional. When set, `/api/lead` forwards each enquiry there as JSON (Zapier, Make or a CRM). When it is missing, the form tells the visitor their answers were not saved and still offers Calendly.
 
 ## Adding an article
 

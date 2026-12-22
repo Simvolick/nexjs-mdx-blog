@@ -4,7 +4,7 @@ import { INSTAGRAM_DM } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy | Klim Yadrintsev",
-  description: "What klimy.co does with the name, email, website and ad spend you send through the booking form, who else handles them and how to have them deleted.",
+  description: "What happens to the details you give when you book a call or message Klim Yadrintsev, who else handles them and how to have them deleted.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -15,9 +15,9 @@ export default function Privacy() {
       <div className="legal">
         <h1>Privacy</h1>
         <h2>What you send</h2>
-        <p>The booking form asks for your name, email, website or Instagram link, ad spend and what is going wrong. It also passes on which page you came from. I use the answers to prepare for our call and to reply to you. I don’t sell them.</p>
+        <p>This site has no forms of its own. When you book a call, Calendly asks for your name and email and notes which page you came from. When you message me, I get what you write. I use it to prepare for our call and to reply to you. I don’t sell it.</p>
         <h2>Who else handles it</h2>
-        <p>The site is hosted by Vercel. Form answers are passed to the tool I use to keep track of enquiries. Calls are booked on Calendly, which has its own privacy notice.</p>
+        <p>The site is hosted by Vercel. Calls are booked on Calendly and messages go through Instagram, and both have their own privacy notices.</p>
         <h2>Cookies</h2>
         <p>The pages of this site set no advertising or analytics cookies.</p>
         <h2>See, correct or delete your details</h2>

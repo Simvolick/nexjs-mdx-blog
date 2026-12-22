@@ -75,6 +75,277 @@ export const articles: Article[] = [
     }
   },
   {
+    slug: "marketing-agency-cost-per-month",
+    seoTitle: "How Much Does a Marketing Agency Cost per Month in 2026?",
+    title: "The agency quotes £1,500 a month. Plan for £2,700.",
+    dek: "The fee is only the first line of the bill. Here are UK and US prices by service, and a quick way to see if your business can carry them.",
+    description: "How much a marketing agency costs per month in 2026: UK and US prices by service, what the quote leaves out and how many new customers cover the bill.",
+    topic: "opinion",
+    also: [
+      "facebook-ads"
+    ],
+    keyword: "how much does a marketing agency cost per month",
+    published: "2026-12-22",
+    minutes: 6,
+    hero: {
+      src: "/magazine/long-receipt.jpg",
+      alt: "Illustration of a very long paper receipt rolling out across a red floor",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "facebook-ads-management-fees",
+      "marketing-agency-red-flags",
+      "commission-only-marketing-agency"
+    ],
+    offer: {
+      title: "Before you say yes to a monthly fee",
+      text: "Send me the quote you got. On the call we’ll add up the full monthly bill and see how many new customers it needs."
+    }
+  },
+  {
+    slug: "marketing-agency-red-flags",
+    seoTitle: "Marketing Agency Red Flags: 9 Checks Before You Sign",
+    title: "Nine checks to do before you sign with a marketing agency",
+    dek: "I used to be the one with the budget. Now I’m the one who wants the job, so I know which questions agencies don’t like.",
+    description: "Marketing agency red flags for small business owners: nine questions to ask before you sign, with a good answer and a bad answer to listen for.",
+    topic: "opinion",
+    also: [
+      "failures"
+    ],
+    keyword: "marketing agency red flags",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/red-flag.jpg",
+      alt: "Illustration of a red flag standing in the hole of a golf green",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "fire-your-marketing-agency",
+      "marketing-agency-cost-per-month",
+      "marketing-agency-vs-freelancer"
+    ],
+    offer: {
+      title: "Use the nine checks on me",
+      text: "Book a call and ask me all of them. I’ll also look at your ads while we talk."
+    }
+  },
+  {
+    slug: "fire-your-marketing-agency",
+    seoTitle: "How to Fire Your Marketing Agency Without Losing Your Data",
+    title: "Before you fire your marketing agency, find out who owns the ad account",
+    dek: "Do it in the right order and you lose much less. There’s an email here that you can copy.",
+    description: "How to fire your marketing agency and keep what is yours: who owns the ad account, what to download first and an email you can copy.",
+    topic: "opinion",
+    also: [
+      "facebook-ads"
+    ],
+    keyword: "how to fire your marketing agency",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/empty-hook.jpg",
+      alt: "Illustration of three keys hanging on a wooden rack with one hook empty",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "marketing-agency-red-flags",
+      "hire-someone-to-run-facebook-ads",
+      "marketing-agency-vs-freelancer"
+    ],
+    offer: {
+      title: "I’ll look at what they leave behind",
+      text: "We’ll open the account together and go through what is worth keeping, before you decide who runs it next."
+    }
+  },
+  {
+    slug: "hire-someone-to-run-facebook-ads",
+    seoTitle: "Hire Someone to Run Facebook Ads: Who, Cost, First Month",
+    title: "How to hire someone to run your Facebook ads and not regret it",
+    dek: "What each option costs, a job post you can copy and what should happen in the first month.",
+    description: "Want to hire someone to run Facebook ads? What a freelancer, agency or employee costs, a job post you can copy and what the first month should look like.",
+    topic: "facebook-ads",
+    also: [
+      "opinion"
+    ],
+    keyword: "hire someone to run facebook ads",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/empty-chair.jpg",
+      alt: "Illustration of an empty wooden chair under a hanging lamp",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "marketing-agency-vs-freelancer",
+      "facebook-ads-management-fees",
+      "marketing-agency-red-flags"
+    ],
+    offer: {
+      title: "I could be the person you hire",
+      text: "Tell me what a customer is worth to you and what you spend now. I’ll show you what I’d do first."
+    }
+  },
+  {
+    slug: "are-facebook-ads-worth-it-for-small-business",
+    seoTitle: "Are Facebook Ads Worth It for a Small Business?",
+    title: "A $62 lead can be cheap for a dentist. A $27 one can ruin a gym.",
+    dek: "You can find out on paper if Facebook ads will pay for your business. It takes two numbers.",
+    description: "Are Facebook ads worth it for a small business? What one customer costs in five trades, who should advertise, who should wait and how much to risk.",
+    topic: "facebook-ads",
+    also: [
+      "opinion"
+    ],
+    keyword: "are facebook ads worth it for small business",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/scales.jpg",
+      alt: "Illustration of a balance scale with a small shop on one side and coins on the other",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "facebook-ads-cost",
+      "google-ads-vs-facebook-ads-small-business",
+      "facebook-ads-not-working"
+    ],
+    offer: {
+      title: "We’ll find out if it’s worth it for you",
+      text: "Bring what you keep from a customer and I’ll bring the prices. You’ll know by the end of the call."
+    }
+  },
+  {
+    slug: "facebook-ads-not-working",
+    seoTitle: "Facebook Ads Not Working? What to Check, in Order",
+    title: "Your Facebook ads stopped working. Look at three numbers first.",
+    dek: "Two accounts can have the same bad month for opposite reasons. New photos fix one of them and do nothing for the other.",
+    description: "Facebook ads not working anymore? How to find out if the ad, the website or the price of views is the problem, and what to change first.",
+    topic: "facebook-ads",
+    also: [
+      "failures"
+    ],
+    keyword: "facebook ads not working",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/unplugged.jpg",
+      alt: "Illustration of a black power plug lying a short distance from a wall socket",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "facebook-ads-clicks-but-no-sales",
+      "are-facebook-ads-worth-it-for-small-business",
+      "facebook-leads-not-answering"
+    ],
+    offer: {
+      title: "Let me find what broke",
+      text: "Give me access to look at the account and I’ll tell you on the call which of the three numbers moved."
+    }
+  },
+  {
+    slug: "facebook-leads-not-answering",
+    seoTitle: "Facebook Leads Not Answering? How to Get Them to Reply",
+    title: "They filled in your form, and now they won’t answer the phone",
+    dek: "Most of them aren’t fake. They sent the form in two taps and forgot about you.",
+    description: "Facebook leads not answering? Why it happens, a test with your last 20 leads, the form settings to change and a first message you can copy.",
+    topic: "facebook-ads",
+    also: [
+      "crm"
+    ],
+    keyword: "facebook leads not answering",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/off-the-hook.jpg",
+      alt: "Illustration of a red telephone with its receiver hanging off the edge of a table",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "facebook-ads-not-working",
+      "are-facebook-ads-worth-it-for-small-business",
+      "facebook-ads-cost"
+    ],
+    offer: {
+      title: "We’ll look at your last 20 leads",
+      text: "Bring the list to the call. We’ll sort out if the form, the ad or the follow-up is losing them."
+    }
+  },
+  {
+    slug: "google-ads-vs-facebook-ads-small-business",
+    seoTitle: "Google Ads vs Facebook Ads for Small Business: 2026 Costs",
+    title: "Google leads cost more in 13 trades out of 14, and you may still want them",
+    dek: "A real estate lead costs $13.74 on Facebook and $102.51 on Google. That doesn’t tell you yet what a customer costs.",
+    description: "Google Ads vs Facebook Ads for small business: what a lead costs on each in 13 trades in 2026, and how to choose one when the budget is small.",
+    topic: "facebook-ads",
+    keyword: "google ads vs facebook ads for small business",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/two-doors.jpg",
+      alt: "Illustration of two doors side by side, a closed blue one and an open red one",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "are-facebook-ads-worth-it-for-small-business",
+      "facebook-ads-cost",
+      "facebook-ads-vs-instagram-ads"
+    ],
+    offer: {
+      title: "Not sure which one to start with?",
+      text: "Tell me what you sell and where. If Google suits you better I’ll say so, and you still get the strategy."
+    }
+  },
+  {
+    slug: "instagram-ads-cost",
+    seoTitle: "How Much Do Instagram Ads Cost in 2026? Per Day and Month",
+    title: "What $5, $20 and $50 a day buys you on Instagram",
+    dek: "Visitors, likely sales and the price of one sale, for each budget.",
+    description: "How much Instagram ads cost in 2026: what $5 to $50 a day brings in visitors and sales, prices per click and view, and a first month to copy.",
+    topic: "facebook-ads",
+    keyword: "how much do instagram ads cost",
+    published: "2026-12-22",
+    minutes: 5,
+    hero: {
+      src: "/magazine/phone-coins.jpg",
+      alt: "Illustration of a phone showing a photo post beside three growing stacks of coins",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "facebook-ads-cost",
+      "facebook-ads-vs-instagram-ads",
+      "boost-post-vs-ads-manager"
+    ],
+    offer: {
+      title: "Find your number before you spend",
+      text: "Tell me your price and what you keep from a sale. We’ll work out the daily budget on the call."
+    }
+  },
+  {
+    slug: "commission-only-marketing-agency",
+    seoTitle: "Commission-Only Marketing Agency: What It Really Costs",
+    title: "“Only pay for results” can cost more than a monthly fee",
+    dek: "In this example the shop sells £10,000 more a month, and the owner has £1,000 less, before paying for the ads.",
+    description: "A commission-only marketing agency sounds free of risk. A worked example of what it can cost, what to agree in writing and when it is a fair deal.",
+    topic: "opinion",
+    keyword: "commission only marketing agency",
+    published: "2026-12-22",
+    minutes: 6,
+    hero: {
+      src: "/magazine/big-slice.jpg",
+      alt: "Illustration of a white cake with a large slice taken out and served on its own plate",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "marketing-agency-cost-per-month",
+      "marketing-agency-red-flags",
+      "facebook-ads-management-fees"
+    ],
+    offer: {
+      title: "Bring me the commission offer",
+      text: "We’ll put last year’s sales into it and see what you would have paid."
+    }
+  },
+  {
     slug: "wasted-ad-spend",
     seoTitle: "Wasted Ad Spend: What Uber, eBay and Adidas Found Out",
     title: "Uber cut two-thirds of its ad spend. The installs kept coming.",

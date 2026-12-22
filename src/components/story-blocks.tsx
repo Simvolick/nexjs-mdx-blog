@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CALL, CALL_GIFT } from "@/content/site";
+import { bookingFrom, CALL, CALL_GIFT, INSTAGRAM_DM } from "@/content/site";
 
 export function Figure({ src, alt, width, height, wide, small, children }: {
   src: string; alt: string; width: number; height: number; wide?: boolean; small?: boolean; children?: ReactNode;
@@ -42,14 +42,14 @@ export function Bars({ title, rows, strong = 0, note }: {
 }
 
 /** One line in the middle of a story for readers who already want help. */
-export const Plug = ({ children }: { children: ReactNode }) => (
+export const Plug = ({ page = "magazine", children }: { page?: string; children: ReactNode }) => (
   <aside className="plug" aria-label="Work with Klim">
-    <span>{children} <strong>{CALL_GIFT}</strong></span><Link href="/apply">{CALL}</Link>
+    <span>{children} <strong>{CALL_GIFT}</strong></span><a href={bookingFrom(page)}>{CALL}</a>
   </aside>
 );
 
 /** Closing service block on every story. The figures match the case studies on the homepage. */
-export const Offer = ({ title, text }: { title: string; text: string }) => (
+export const Offer = ({ page, title, text }: { page: string; title: string; text: string }) => (
   <aside className="offer-box" aria-label="Work with Klim">
     <h2>{title}</h2>
     <p>{text}</p>
@@ -60,6 +60,6 @@ export const Offer = ({ title, text }: { title: string; text: string }) => (
     </ul>
     <p>I run the campaigns myself and plan the photos and video with you. The ad account stays yours, and I send you a short update once a week.</p>
     <p className="gift">The call is free. {CALL_GIFT}</p>
-    <div><Link className="go" href="/apply">{CALL}</Link><Link href="/apply?start=1">Or start working with me</Link></div>
+    <div><a className="go" href={bookingFrom(page)}>{CALL}</a><a href={INSTAGRAM_DM}>Message me on Instagram</a><Link href="/apply?start=1">Or start working with me</Link></div>
   </aside>
 );

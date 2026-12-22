@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { Card } from "@/components/cards";
-import { Offer } from "@/components/story-blocks";
+import { Offer, Plug } from "@/components/story-blocks";
 import { articlePath, articles, findArticle, longDate, TOPICS } from "@/content/articles";
 import { AUTHOR, AUTHOR_PATH, jsonLd, MAGAZINE, person, publisher, SITE } from "@/content/site";
 
@@ -58,8 +59,8 @@ export default async function Story({ params }: Props) {
         <figcaption>{article.hero.credit}</figcaption>
       </figure>
       <div className="prose">
-        <Body />
-        <Offer {...article.offer} />
+        <Body components={{ Plug: ({ children }: { children: ReactNode }) => <Plug page={article.slug}>{children}</Plug> }} />
+        <Offer page={article.slug} {...article.offer} />
       </div>
       <aside className="author-box">
         <Image unoptimized src="/klim.webp" width={72} height={72} alt="" />

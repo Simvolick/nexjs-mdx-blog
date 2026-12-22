@@ -15,8 +15,6 @@ before(async () => {
   origin = "http://127.0.0.1:" + port;
   server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)], {
     stdio: "inherit",
-    // Tests must never deliver to a real webhook.
-    env: { ...process.env, LEAD_WEBHOOK_URL: "" },
   });
   for (let attempt = 0; attempt < 80; attempt++) {
     if (server.exitCode !== null) break;
@@ -140,7 +138,9 @@ test("every story sells the service and names its author", async () => {
   const stories = (await pages()).filter(({ path }) => /^\/magazine\/(?!topic)./.test(path));
   assert.ok(stories.length >= 7);
   for (const { path, html } of stories) {
-    assert.ok(html.match(/href="\/apply"/g).length >= 3, path + " needs a header, mid-story and closing call to action");
+    const booking = "https://calendly.com/klimyadrintsev/meeting?utm_source=klimy.co&amp;utm_campaign=" + path.split("/").pop();
+    assert.equal(html.split(booking + '"').length - 1, 2, path + " needs a mid-story and a closing booking link that names the page");
+    assert.ok(html.includes('href="https://ig.me/m/klimyadrintsev"') && html.includes('href="/apply"'), path);
     assert.ok(html.includes('class="offer-box"') && html.includes('class="plug"'), path);
     assert.ok(html.includes('"@type":"BlogPosting"') && html.includes("/klim-yadrintsev#person"), path);
     const image = html.match(/property="og:image" content="https:\/\/www\.klimy\.co([^"]+)"/)?.[1];
@@ -148,11 +148,11 @@ test("every story sells the service and names its author", async () => {
   }
 });
 
-test("the enquiry endpoint never claims to have saved a lead it dropped", async () => {
-  const send = body => fetch(origin + "/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body });
-  assert.equal((await send("not json")).status, 400);
-  assert.equal((await send(JSON.stringify({ name: "Test", email: "nope" }))).status, 400);
-  const response = await send(JSON.stringify({ name: "Test", email: "test@example.com" }));
-  assert.equal(response.status, 503);
-  assert.deepEqual(await response.json(), { saved: false });
+test("the contact page offers a call and a message", async () => {
+  for (const path of ["/apply", "/apply?start=1"]) {
+    const page = (await (await fetch(origin + path)).text()).split("<script>self.__next_f")[0];
+    assert.ok(page.includes('href="https://calendly.com/klimyadrintsev/meeting?'), path);
+    assert.ok(page.includes('href="https://ig.me/m/klimyadrintsev"'), path);
+    assert.doesNotMatch(page, /<form|mailto:"/, path);
+  }
 });

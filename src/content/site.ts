@@ -4,6 +4,10 @@ export const AUTHOR = "Klim Yadrintsev";
 export const AUTHOR_PATH = "/klim-yadrintsev";
 export const BOOKING = "https://calendly.com/klimyadrintsev/meeting";
 export const INSTAGRAM_DM = "https://ig.me/m/klimyadrintsev";
+/** Public contact address. Email links stay hidden while this is empty. */
+export const EMAIL: string = "";
+/** Calendly stores the campaign with the booking, so each call shows which page it came from. */
+export const bookingFrom = (page: string) => `${BOOKING}?utm_source=klimy.co&utm_campaign=${page}`;
 /** The one offer, worded the same everywhere. */
 export const CALL = "Book your free 30-minute call";
 export const CALL_GIFT = "You get a full strategy for your ads.";
