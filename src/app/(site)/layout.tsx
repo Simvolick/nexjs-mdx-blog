@@ -9,7 +9,7 @@ const manrope = localFont({
   display: "swap",
 });
 
-const title = "Klim Yadrintsev | Facebook & Instagram Ads";
+const title = "Facebook & Instagram Ads Consultant | Klim Yadrintsev";
 const description = "I founded ELYTS and managed a $1M annual ad budget. See my Meta ads work for ELYTS, Allure and Hong Kong Parkview.";
 export const metadata: Metadata = {
   title,

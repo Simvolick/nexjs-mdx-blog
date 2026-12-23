@@ -35,6 +35,18 @@ export const publisher = {
   url: `${SITE}/magazine`,
   logo: `${SITE}/icon.svg`,
   founder: { "@id": person["@id"] },
+  sameAs: PROFILES,
+};
+
+/** Tells Google which name to show for the site. It belongs on the homepage only. */
+export const website = {
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  url: `${SITE}/`,
+  name: AUTHOR,
+  alternateName: [MAGAZINE, "klimy.co"],
+  inLanguage: "en",
+  publisher: { "@id": publisher["@id"] },
 };
 
 /** Serialise JSON-LD so article text can never close the script tag. */

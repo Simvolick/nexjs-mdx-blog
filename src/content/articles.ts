@@ -159,6 +159,59 @@ export const articles: Article[] = [
     }
   },
   {
+    slug: "ad-automation-tools-fashion-brands",
+    seoTitle: "Ad Automation Tools for Fashion Brands at $50K a Month",
+    title: "Before you pay €499 a month to automate your fashion ads",
+    dek: "Meta gives you the first rules for free, and no rule will tell you that the dress sold out in two sizes.",
+    description: "Ad automation tools for fashion brands spending $50K+ a month: what Bïrch costs, who hides the price, and what Meta does for free.",
+    topic: "facebook-ads",
+    keyword: "ad automation tools for fashion brands",
+    published: "2026-12-23",
+    minutes: 6,
+    hero: {
+      src: "/magazine/dress-conveyor.jpg",
+      alt: "Illustration of red dresses on a conveyor rail with one empty hanger between them",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "facebook-ads-for-clothing-brands",
+      "facebook-ads-management-fees",
+      "fashion-ecommerce-consultant"
+    ],
+    offer: {
+      title: "Before you buy a tool for your ads",
+      text: "Show me what you change by hand every week. We’ll see which part Meta can do for free and if the rest is worth paying for."
+    }
+  },
+  {
+    slug: "nano-influencers",
+    seoTitle: "What Is a Nano Influencer? Cost, Rules and When to Pay",
+    title: "In 2020 I told you to use nano influencers every day. I never counted the cost.",
+    dek: "365 posts cost between $3,650 and $109,500, depending on whose price list you believe. The film may be worth more to you than the followers.",
+    description: "What a nano influencer is, what one post costs in 2026, how many orders it has to bring and when Meta ads are the better way to spend the money.",
+    topic: "opinion",
+    also: [
+      "facebook-ads"
+    ],
+    keyword: "nano influencer",
+    published: "2026-12-23",
+    minutes: 6,
+    hero: {
+      src: "/magazine/two-megaphones.jpg",
+      alt: "Illustration of a very large blue megaphone and a small red one next to it",
+      credit: "Illustration for Klimy Magazine."
+    },
+    related: [
+      "facebook-ads-for-clothing-brands",
+      "boost-post-vs-ads-manager",
+      "instagram-ads-cost"
+    ],
+    offer: {
+      title: "If you’re choosing between influencers and ads",
+      text: "Tell me what you keep from an order and what you’ve tried. We’ll work out where the first money should go."
+    }
+  },
+  {
     slug: "hire-someone-to-run-facebook-ads",
     seoTitle: "Hire Someone to Run Facebook Ads: Who, Cost, First Month",
     title: "How to hire someone to run your Facebook ads and not regret it",
@@ -594,6 +647,7 @@ export const articles: Article[] = [
     ],
     keyword: "fashion ecommerce consultant",
     published: "2026-12-22",
+    updated: "2026-12-23",
     minutes: 6,
     hero: {
       src: "/magazine/masked-ball.jpg",

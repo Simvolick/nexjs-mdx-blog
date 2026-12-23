@@ -4,7 +4,7 @@ import { AUTHOR_PATH, SITE } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["/", "/facebook-ads-agency", "/magazine", AUTHOR_PATH].map((path) => ({ url: SITE + path })),
+    ...["/", "/facebook-ads-agency", "/magazine", AUTHOR_PATH, "/privacy"].map((path) => ({ url: SITE + path })),
     ...(Object.keys(TOPICS) as Topic[])
       .filter((topic) => inTopic(topic).length > 0)
       .map((topic) => ({ url: `${SITE}/magazine/topic/${topic}` })),

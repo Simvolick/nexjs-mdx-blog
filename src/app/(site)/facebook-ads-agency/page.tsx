@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/facebook-ads-agency" },
   openGraph: { type: "website", title, description, url: "/facebook-ads-agency", siteName: "Klim Yadrintsev" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 const questions = [

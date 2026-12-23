@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../site-header";
 import { INSTAGRAM_DM } from "@/content/site";
 
+const title = "Privacy | Klim Yadrintsev";
+const description = "What happens to the details you give when you book a call or message Klim Yadrintsev, who else handles them and how to have them deleted.";
 export const metadata: Metadata = {
-  title: "Privacy | Klim Yadrintsev",
-  description: "What happens to the details you give when you book a call or message Klim Yadrintsev, who else handles them and how to have them deleted.",
+  title,
+  description,
   alternates: { canonical: "/privacy" },
+  openGraph: { type: "website", title, description, url: "/privacy", siteName: "Klim Yadrintsev" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Privacy() {

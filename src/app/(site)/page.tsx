@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Gallery, type Photo } from "./gallery";
 import { Case } from "./case";
+import { jsonLd, person, publisher, website } from "@/content/site";
 
 export const dynamic = "force-static";
 
@@ -176,6 +177,7 @@ export default function Home() {
         <a className="talk" href={contact}>Message me on Instagram <Arrow /></a>
         <a href={linkedin}>LinkedIn <Arrow /></a>
       </footer>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@graph": [website, publisher, person] }) }} />
     </main>
   );
 }

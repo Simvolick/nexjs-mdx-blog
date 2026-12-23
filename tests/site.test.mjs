@@ -49,6 +49,12 @@ test("the homepage shows results with every case closed", () => {
   assert.doesNotMatch(html, /consulting|airtable|Ad concept|rally, Dad|175\.37|Eight Facebook receipts|719 plays|facebook\.com\/tr\?/i);
 });
 
+test("the homepage tells search engines who runs the site", () => {
+  const { "@graph": graph } = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.deepEqual(graph.map(item => item["@type"]), ["WebSite", "Organization", "Person"]);
+  for (const key of ["name", "url", "logo", "sameAs"]) assert.ok(graph[1][key]?.length, key);
+});
+
 test("each case has a share link and a specific account of the work", () => {
   const cases = [
     ["elyts", "cost per acquisition (CPA)", "ELYTS · Summer 2020", "elyts-tailoring.webp"],
@@ -92,7 +98,8 @@ test("previous URLs lead to the new site", async () => {
     ["/blog", 308, "/magazine"],
     ["/blog/ecommerce-consulting", 308, "/magazine/fashion-ecommerce-consultant"],
     ["/bio", 308, "/klim-yadrintsev"],
-    ["/blog/any-other-post", 307, "/"],
+    ["/blog/nano-influencers-and-social-media-marketing", 308, "/magazine/nano-influencers"],
+    ["/blog/benefits-of-walking", 308, "/klim-yadrintsev"],
     ["/landing/free-resources", 307, "/"],
   ];
   await Promise.all(moves.map(async ([path, status, target]) => {
@@ -127,6 +134,10 @@ test("every indexed page has its own title, description, canonical and working l
     assert.equal(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1].replace("https://www.klimy.co", "") || "/", path);
     assert.equal(html.match(/<h1[\s>]/g)?.length, 1, path + " h1");
     assert.doesNotMatch(html, /noindex/, path);
+    const shared = name => text(html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1] ?? "");
+    assert.equal(shared("og:url").replace("https://www.klimy.co", "") || "/", path, path + " og:url");
+    for (const name of ["og:title", "og:description", "og:image", "twitter:title", "twitter:image"]) assert.ok(shared(name), path + " " + name);
+    assert.equal(shared("twitter:title"), shared("og:title"), path + " shares two different titles");
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json);
     for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#]*)/g)) links.add(href);
     for (const [, src] of html.matchAll(/<img [^>]*src="(\/[^"]+)"/g)) images.add(text(src));

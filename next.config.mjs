@@ -10,7 +10,13 @@ const config = {
       { source: "/blog/ecommerce-consulting", destination: "/magazine/fashion-ecommerce-consultant", permanent: true },
       { source: "/bio", destination: "/klim-yadrintsev", permanent: true },
       { source: "/blog", destination: "/magazine", permanent: true },
-      ...["/blog/:path+", "/landing/:path*"].map((source) => ({ source, destination: "/", permanent: false })),
+      // Both old posts on influencers and social media still appear in searches.
+      ...["nano-influencers-and-social-media-marketing", "social-media-marketing"].map((slug) => ({
+        source: `/blog/${slug}`, destination: "/magazine/nano-influencers", permanent: true,
+      })),
+      // The rest were personal essays. NoDesk, Tech Productivity and Hacker News still link to some of them.
+      { source: "/blog/:path+", destination: "/klim-yadrintsev", permanent: true },
+      { source: "/landing/:path*", destination: "/", permanent: false },
     ];
   },
   headers() {
