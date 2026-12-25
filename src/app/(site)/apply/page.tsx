@@ -1,37 +1,38 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { SiteHeader } from "../site-header";
-import { bookingFrom, CALL, CALL_GIFT, EMAIL, INSTAGRAM_DM, START } from "@/content/site";
+import { bookingFrom, EMAIL, INSTAGRAM_DM, PROFILES, START } from "@/content/site";
+import { Arrow } from "../site-header";
 
 export const metadata: Metadata = {
-  title: "Book Your Free 30-Minute Ads Call | Klim Yadrintsev",
-  description: "Pick a time for a free 30-minute call about your Facebook and Instagram ads, or send me a message. You get a full strategy for your ads.",
+  title: "Book a Free 30-Minute Ads Call | Klim Yadrintsev",
+  description: "Choose a time to go over your Facebook and Instagram ads with Klim Yadrintsev or send a link to your business on Instagram or LinkedIn.",
   alternates: { canonical: "/apply" },
-  // Three links and nothing to read: useful to visitors, not to searchers.
   robots: { index: false, follow: true },
 };
 
 type Props = { searchParams: Promise<{ start?: string }> };
 
 export default async function Apply({ searchParams }: Props) {
-  const start = Boolean((await searchParams).start);
+  const start = (await searchParams).start === "1";
   return (
-    <main>
-      <SiteHeader quiet />
-      <div className="apply">
-        <h1>{start ? START : CALL}<span>.</span></h1>
-        <p>{start
-          ? "Pick a time for our first call, or write to me. We’ll agree the plan and the price before I run anything."
-          : `${CALL_GIFT} Pick a time, or write to me if you’d like to ask something first.`}</p>
-        <div className="ways">
-          <a className="button" href={bookingFrom(start ? "start" : "apply")}>Choose a time</a>
-          <a className="button plain" href={INSTAGRAM_DM}>Message me on Instagram</a>
-          {EMAIL && <a className="button plain" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>}
+    <section className="apply">
+      <Image src="/klim.webp" width={114} height={114} unoptimized alt="Klim Yadrintsev" />
+      <div className="essay">
+        <h1>{start ? START : <>Let’s talk about <em>your ads.</em></>}</h1>
+        <p className="lead">{start
+          ? "We’ll agree on a plan and a price in writing before I run anything."
+          : "The first call is free and takes 30 minutes. We’ll work out what you can spend to win a customer and what to try first."}</p>
+        <a className="button" href={bookingFrom(start ? "start" : "apply")}>Choose a time on Calendly <Arrow /></a>
+        <h2>Prefer to write?</h2>
+        <p>Send me a link to your shop or website and tell me what you’d like to sell more of. A couple of lines is plenty.</p>
+        <div className="actions">
+          <a href={INSTAGRAM_DM}>Message me on Instagram <Arrow /></a>
+          <a href={PROFILES[0]}>Find me on LinkedIn <Arrow /></a>
+          {EMAIL && <a href={`mailto:${EMAIL}`}>Email {EMAIL}</a>}
         </div>
-        <h2>What to tell me</h2>
-        <p>What you sell, what you spend on ads now and what is going wrong. A link to your website or Instagram helps, because I can look at it before we talk.</p>
-        <p className="small">See the <Link href="/privacy">privacy page</Link> for what happens to your details.</p>
+        <p className="small"><Link href="/privacy">How I use your details</Link></p>
       </div>
-    </main>
+    </section>
   );
 }

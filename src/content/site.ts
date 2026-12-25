@@ -24,7 +24,7 @@ export const person = {
   name: AUTHOR,
   url: `${SITE}${AUTHOR_PATH}`,
   image: `${SITE}/klim.webp`,
-  jobTitle: "Meta ads consultant",
+  jobTitle: "Facebook and Instagram ads manager",
   sameAs: PROFILES,
 };
 

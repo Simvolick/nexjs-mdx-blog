@@ -2,13 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Gallery, type Photo } from "./gallery";
 import { Case } from "./case";
-import { jsonLd, person, publisher, website } from "@/content/site";
+import { Arrow, Invitation } from "./site-header";
+import { AUTHOR_PATH, PROFILES, jsonLd, person, publisher, website } from "@/content/site";
 
 export const dynamic = "force-static";
-
-const instagram = "https://www.instagram.com/klimyadrintsev/";
-const linkedin = "https://www.linkedin.com/in/klim-yadrintsev/";
-const contact = "https://ig.me/m/klimyadrintsev";
 
 const looks: Photo[] = [
   { src: "/elyts-street.webp", width: 358, height: 576, alt: "White tunic and cropped denim from the ELYTS collection." },
@@ -28,43 +25,42 @@ const collection: Photo[] = [
   { src: "/allure-shorts.webp", width: 768, height: 1109, alt: "Shorts from the Allure catalogue." },
 ];
 
-function Arrow() {
-  return <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-    <path d="M3 13 13 3M3.5 3H13v9.5" stroke="currentColor" fill="none" strokeWidth="1.55" />
-  </svg>;
-}
-
 function Metric({ value, label }: { value: string; label: string }) {
   return <span className="metric"><strong>{value}</strong><span>{label}</span></span>;
 }
 
 export default function Home() {
   return (
-    <main>
-      <header>
-        <a className="identity" href={instagram}>
-          <Image unoptimized src="/klim.webp" width={44} height={44} alt="" />
-          Klim Yadrintsev
-        </a>
-        <nav aria-label="Main">
-          <Link className="read-link" href="/magazine">Magazine</Link>
-          <a className="social" href={linkedin}>LinkedIn <Arrow /></a>
-          <Link className="contact" href="/apply">Book a call</Link>
-        </nav>
-      </header>
-
-      <section className="intro" aria-labelledby="headline">
-        <h1 id="headline">Facebook &amp;<br />Instagram ads<span>.</span></h1>
-        <p>I spent 15 years in fashion retail, eight of them running ELYTS. Now I run Meta ads for other business owners.</p>
+    <>
+      <section className="intro" aria-labelledby="name">
+        <div>
+          <h1 id="name">Klim <em>Yadrintsev</em></h1>
+          <p>I run Facebook and Instagram ads for small and mid-sized businesses. Before I took on clients, I ran them for ELYTS, the fashion retailer I founded.</p>
+          <div className="actions">
+            <Link className="button" href="/facebook-ads-agency">Work with me <span aria-hidden="true">→</span></Link>
+            <Link href={AUTHOR_PATH}>More about me</Link>
+          </div>
+        </div>
+        <figure>
+          <Image src="/klim.webp" width={800} height={800} unoptimized preload alt="Klim Yadrintsev" />
+          <figcaption>
+            <a href={PROFILES[0]}>LinkedIn <Arrow /></a>
+            <a href={PROFILES[1]}>Instagram <Arrow /></a>
+          </figcaption>
+        </figure>
       </section>
 
-      <section className="work" aria-label="Case studies">
-        <Case id="elyts" brand="ELYTS" category="Fashion retail"
+      <section id="work" className="work" aria-labelledby="selected">
+        <div className="section-head">
+          <h2 id="selected">Selected work</h2>
+          <Link href="/proposal">See a sample proposal <span aria-hidden="true">→</span></Link>
+        </div>
+        <Case id="elyts" brand="ELYTS" category="Founder & CEO, 2015–2023"
           result={<>
             <Metric value="$1M+" label="Total ad spend" />
             <Metric value="≈5%" label="Of revenue spent on ads" />
           </>}
-          line="I founded ELYTS and managed a $1M annual ad budget. We tracked cost per sale."
+          line="I ran ELYTS for eight years and managed a $1M annual ad budget. We counted completed orders to work out our cost per sale."
           visual={
             <span className="looks">
               {looks.map(photo => (
@@ -80,7 +76,7 @@ export default function Home() {
           </div>
           <div>
             <h2>What we tested</h2>
-            <p>We tested Facebook retargeting on past visitors and tracked what they did when they came back, from saving an item to placing an order.</p>
+            <p>From 23 June to 3 July 2020 we tested Facebook ads for people who’d already visited ELYTS. We tracked what they did when they came back, from saving an item to placing an order.</p>
           </div>
           <div>
             <h2>How we measured it</h2>
@@ -93,7 +89,7 @@ export default function Home() {
             <Metric value="10" label="Sales" />
             <Metric value="10×" label="Return on ad spend" />
           </>}
-          line="We used a 24-second video of the dress to bring shoppers into Allure’s Instagram inbox."
+          line="I ran a 24-second film of a Magda Butrym dress for our boutique in Saint-Jean-Cap-Ferrat. Shoppers could ask us about their size right from the ad."
           visual={
             <span className="film">
               {film.map(photo => (
@@ -113,16 +109,17 @@ export default function Home() {
           </div>
           <div>
             <h2>Sales and acquisition costs</h2>
-            <p>For every $100 in sales revenue from the campaign, we spent $10 on customer acquisition.</p>
+            <p>We spent $10 on customer acquisition for every $100 in sales. Ten sales is a small sample. I wouldn’t use it to predict what a bigger budget would bring in.</p>
+            <Link href="/magazine/good-roas-for-meta-ads">What the 10× leaves out →</Link>
           </div>
         </Case>
 
         <Case id="allure-catalogue" brand="Allure" category="Catalogue ads"
           result={<>
-            <Metric value="+129%" label="Visits per 1,000 impressions" />
+            <Metric value="+129%" label="Instagram visits per 1,000 impressions vs Facebook" />
             <Metric value="12,438" label="Total landing page views" />
           </>}
-          line="The same ad brought 29 visits per 1,000 impressions on Instagram and 13 on Facebook."
+          line="Instagram brought 29 page views per 1,000 impressions to Facebook’s 13. Facebook showed the ad more than twice as often and brought more visits in total."
           visual={
             <span className="collection">
               {collection.map(photo => (
@@ -138,21 +135,22 @@ export default function Home() {
           </div>
           <div>
             <h2>How the ad worked</h2>
-            <p>We opened with a Sporty &amp; Rich outfit. Shoppers could swipe to see individual products, prices and links to the shop.</p>
+            <p>We opened with a Sporty &amp; Rich outfit. Shoppers could swipe to see each piece with its price and a link to the shop.</p>
           </div>
           <div className="comparison">
             <h2>Landing page views per 1,000 impressions</h2>
             <div><span>Instagram</span><i /><b>28.86</b></div>
             <div><span>Facebook</span><i /><b>12.59</b></div>
+            <Link href="/magazine/facebook-ads-vs-instagram-ads">See the full breakdown →</Link>
           </div>
         </Case>
 
         <Case id="hong-kong-badminton" brand="Hong Kong Parkview" category="Badminton"
           result={<span className="route">WhatsApp <span aria-hidden="true">→</span> CRM</span>}
-          line="We sent badminton enquiries straight to WhatsApp and improved follow-up in the club’s CRM."
+          line="For Parkview’s badminton court in Tai Tam, my work started with the ad and continued after the first message."
           visual={
             <span className="court">
-              <Image unoptimized src="/badminton-hong-kong.webp" width={1122} height={1402} alt="Illustration of a badminton player returning a shot on a green court." />
+              <Image unoptimized src="/parkview-court.svg" width={960} height={540} alt="Drawing of a badminton racket and shuttle on a green court." />
             </span>
           }>
           <div className="context">
@@ -163,21 +161,29 @@ export default function Home() {
           </div>
           <div>
             <h2>Click-to-WhatsApp ads</h2>
-            <p>We set up the Meta ads so players could tap once to ask Parkview about the court on WhatsApp.</p>
+            <p>We set up Meta ads that opened a chat with Parkview. A player could ask about court availability without having to find the club’s number.</p>
           </div>
           <div>
             <h2>Following up enquiries</h2>
-            <p>We adjusted how the team tracked new enquiries in the CRM and followed up with players after the first chat.</p>
+            <p>We changed how the club logged enquiries in its customer database (CRM) so the team could follow up after the first chat.</p>
           </div>
         </Case>
       </section>
 
-      <footer>
-        <Link href="/facebook-ads-agency">How I work <Arrow /></Link>
-        <a className="talk" href={contact}>Message me on Instagram <Arrow /></a>
-        <a href={linkedin}>LinkedIn <Arrow /></a>
-      </footer>
+      <section className="reading">
+        <div>
+          <h2>What I’ve written</h2>
+          <Link href="/magazine">All articles in Klimy Magazine →</Link>
+        </div>
+        <div>
+          <Link href="/magazine/facebook-ads-clicks-but-no-sales">I spent $673 on ads for my own shop. Nobody bought a thing.</Link>
+          <Link href="/magazine/good-roas-for-meta-ads">How much of a 10× return do you get to keep?</Link>
+          <Link href="/magazine/facebook-ads-for-clothing-brands">What I’d do first with a clothing brand</Link>
+        </div>
+      </section>
+
+      <Invitation />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@graph": [website, publisher, person] }) }} />
-    </main>
+    </>
   );
 }

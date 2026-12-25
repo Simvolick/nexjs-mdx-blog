@@ -1,12 +1,14 @@
 # Klim Yadrintsev
 
-[klimy.co](https://www.klimy.co/) sells Klim’s Facebook and Instagram advertising work to owners of small and medium businesses. It has three parts:
+[klimy.co](https://www.klimy.co/) introduces Klim and his Facebook and Instagram ad management work.
 
-- **Portfolio** (`/`): case studies that open in place.
-- **Funnel**: `/facebook-ads-agency` explains the service, `/apply` offers a Calendly call or an Instagram message. It also shows an email link once `EMAIL` is set in `src/content/site.ts`. Articles link straight to Calendly and pass their slug as `utm_campaign`, so each booking shows which article it came from. The offer wording lives in `src/content/site.ts`.
-- **Klimy Magazine** (`/magazine`): signed articles written for search and Google Discover. Every story carries two service blocks.
+- The home page (`/`) features four expandable cases with stable fragment IDs. Clients can follow an old link directly to its case.
+- The profile (`/klim-yadrintsev`) is also the destination for magazine bylines and the old `/bio` URL. The profile lives in the site group. Keep its public URL and Person identifier in sync with `src/content/site.ts`.
+- The service page (`/facebook-ads-agency`) explains the scope, approvals and weekly reporting. The printable example (`/proposal`) uses fictional shop figures. All calculations run in the browser. The fee in the worksheet is editable and the service page quotes individually.
+- Contact (`/apply`) offers Calendly, Instagram and LinkedIn. The email link appears when `EMAIL` is set in `src/content/site.ts`. Article booking links pass the slug as `utm_campaign`.
+- Klimy Magazine (`/magazine`) has its own layout and stylesheet. Each story carries two service blocks.
 
-The portfolio and funnel live in `src/app/(site)`, the magazine in `src/app/(magazine)`. Each group has its own root layout and stylesheet.
+The profile, portfolio and service pages live in `src/app/(site)`, the magazine in `src/app/(magazine)`. Each group has its own root layout and stylesheet.
 
 ## Local development
 
@@ -39,7 +41,7 @@ pnpm check:copy --all      # with the measurements
 
 ## Verification
 
-The tests start a local server for the production build and check its HTML, images, links, redirects and enquiry endpoint.
+The tests start a local server for the production build and check its HTML, images, links, redirects and contact links.
 
 ```sh
 pnpm lint

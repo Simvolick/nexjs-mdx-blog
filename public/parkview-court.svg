@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>Badminton racket and shuttle on a green court</title>
+  <defs>
+    <pattern id="strings" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 0H11V11" fill="none" stroke="#f4ebd0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="grip" width="25" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <path d="M0 0H25" stroke="#fbd6ad" stroke-width="3"/>
+    </pattern>
+    <g id="racquet">
+      <path d="M0 122V404" stroke="#182722" stroke-width="10"/>
+      <path d="M0 142V346" stroke="#ebaf4e" stroke-width="5"/>
+      <path d="M-7 330H7L17 360V532H-17V360Z" fill="#152724"/>
+      <path d="M-16 366H16V528H-16Z" fill="#d35b36"/>
+      <path d="M-16 366H16V528H-16Z" fill="url(#grip)"/>
+      <rect x="-20" y="524" width="40" height="12" rx="3" fill="#1a2420"/>
+      <ellipse rx="107" ry="131" fill="url(#strings)" stroke="#152724" stroke-width="15"/>
+      <ellipse rx="107" ry="131" fill="none" stroke="#f1cb89" stroke-width="6"/>
+      <path d="M-96-55Q-64-138 8-131 M100 48Q86 113 25 128" fill="none" stroke="#ce4a32" stroke-width="9"/>
+      <path d="M-26 128Q0 142 0 154Q0 142 26 128" fill="none" stroke="#192c28" stroke-width="9"/>
+    </g>
+    <g id="bird">
+      <path d="M-15 8L-50-74Q-51-80-40-79Q-35-87-26-84Q-20-92-11-86Q-1-96 7-87Q20-92 24-85Q34-88 39-79Q53-82 50-72L15 8Z" fill="#f8f1d8"/>
+      <path d="M-40-79L-11 4M-26-84L-7 4M-11-86L-3 4M7-87L2 4M24-85L6 4M39-79L11 4" fill="none" stroke="#b6c3a9" stroke-width="2"/>
+      <path d="M-25-18Q0-28 25-18M-32-35Q0-46 32-35" fill="none" stroke="#e0dac4" stroke-width="3"/>
+      <path d="M-16 1H16V14A16 16 0 0 1-16 14Z" fill="#fff9e8"/>
+      <path d="M-17 6H17" stroke="#ca4f31" stroke-width="8"/>
+    </g>
+  </defs>
+  <rect width="960" height="540" fill="#315e51"/>
+  <g transform="rotate(-23 480 270)">
+    <path d="M-150 35H1150V100H-150Z" fill="#234c43"/>
+    <path d="M-150 35H1150M-150 100H1150M-150 518H1150M550 35V700M120 518V800" fill="none" stroke="#edf0d9" stroke-width="9"/>
+    <path d="M-150-50H1150V-180H-150Z" fill="#1b483f"/>
+  </g>
+  <path d="M0 0H330L0 308M960 251V540H640" fill="#092b26" opacity=".32"/>
+  <g transform="translate(38 27)" opacity=".36" style="filter:brightness(0)">
+    <use href="#racquet" transform="translate(423 198) rotate(-56)"/>
+    <use href="#bird" transform="translate(227 406) rotate(-36)"/>
+  </g>
+  <use href="#racquet" transform="translate(423 198) rotate(-56)"/>
+  <use href="#bird" transform="translate(227 406) rotate(-36)"/>
+</svg>

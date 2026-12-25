@@ -30,7 +30,13 @@ before(async () => {
 after(() => server?.kill());
 
 test("the homepage shows results with every case closed", () => {
-  assert.match(html, /<h1[^>]*>Facebook &amp;<br\s*\/>Instagram ads/);
+  const intro = html.split('<section class="intro"')[1]?.split("</section>")[0];
+  assert.ok(intro);
+  const headline = intro.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "");
+  assert.equal(headline, "Klim Yadrintsev");
+  for (const phrase of ["Facebook and Instagram ads", "the fashion retailer I founded", "/klim.webp", "/facebook-ads-agency", "/klim-yadrintsev"]) {
+    assert.ok(intro.includes(phrase), phrase);
+  }
   assert.ok(html.includes('href="https://ig.me/m/klimyadrintsev"'));
   assert.ok(html.includes('href="https://www.linkedin.com/in/klim-yadrintsev/"'));
   const items = Array.from(html.matchAll(/<details id="([^"]+)"><summary>(.*?)<\/summary>/gs));
@@ -83,6 +89,10 @@ test("catalogue comparison uses unrounded rates across the two placements", () =
 test("sharing image, portrait and case images are publicly served", async () => {
   const preview = html.match(/property="og:image" content="https:\/\/www\.klimy\.co(\/[^"]+)"/)?.[1];
   assert.ok(preview);
+  assert.match(html, /src="\/parkview-court.svg"/);
+  const drawing = await fetch(origin + "/parkview-court.svg");
+  assert.match(drawing.headers.get("content-type"), /^image\/svg/);
+  assert.ok((await drawing.text()).includes("<svg"));
   await Promise.all([preview, "/klim.webp", "/allure-catalogue.jpg", "/allure-magda-butrym.jpg",
     "/allure-tee.webp", "/allure-shorts.webp", "/allure-portrait.webp", "/allure-detail.webp",
     "/elyts-street.webp", "/elyts-tailoring.webp", "/elyts-sport.webp", "/badminton-hong-kong.webp"].map(async path => {
@@ -143,6 +153,27 @@ test("every indexed page has its own title, description, canonical and working l
     for (const [, src] of html.matchAll(/<img [^>]*src="(\/[^"]+)"/g)) images.add(text(src));
   }
   await Promise.all([...links, ...images].map(async target => assert.ok((await fetch(origin + target)).ok, target)));
+});
+
+test("the profile, management and proposal pages are linked and distinct", async () => {
+  const site = await pages();
+  const expected = {
+    "/klim-yadrintsev": ["ProfilePage", "linkedin.com/feed/update/", "2015", "2023", "Querion.ai", "Sfilato", "Allure", "/magazine/facebook-ads-clicks-but-no-sales"],
+    "/facebook-ads-agency": ['"@type":"Service"', "brief your designer", "Every week", "pay Meta directly"],
+    "/proposal": ["Sample proposal", "figures are examples", "Monthly management fee", "Print proposal", "40 orders"],
+  };
+  for (const [page, phrases] of Object.entries(expected)) {
+    const pageHtml = site.find(item => item.path === page)?.html;
+    assert.ok(pageHtml, "Missing from sitemap: " + page);
+    for (const phrase of phrases) assert.ok(pageHtml.replaceAll("<!-- -->", "").includes(phrase), page + " missing " + phrase);
+  }
+  for (const { path, html } of site.filter(item => !item.path.startsWith("/magazine"))) {
+    const header = html.split('<header class="mast">')[1]?.split("</header>")[0];
+    for (const link of [...Object.keys(expected), "/#work", "/magazine", "/apply"]) {
+      assert.ok(header?.includes('href="' + link + '"'), path + " missing " + link);
+    }
+    assert.ok(html.includes('href="https://www.linkedin.com/in/klim-yadrintsev/"'));
+  }
 });
 
 test("every story sells the service and names its author", async () => {
