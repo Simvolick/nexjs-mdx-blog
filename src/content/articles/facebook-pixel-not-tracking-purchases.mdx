@@ -1,4 +1,4 @@
-If your Facebook pixel is not tracking purchases, you can see it in Events Manager in about five minutes. Open the Purchase event and compare three numbers for the same days: what the browser reported, what the server reported and how many orders your shop really had. When all three are close, the tracking works.
+If your Facebook pixel is not tracking purchases, you can see it in Events Manager in about five minutes. Open the Purchase event and compare three numbers for the same days: what the browser reported, what the server reported and how many orders your shop really had. When all three are close, and Meta recognises which events are copies, the tracking works.
 
 <Video>Here I go through the check on screen. The 10,000 and 9,800 are demo data to show the idea, so don’t measure your shop against them.</Video>
 
@@ -11,8 +11,9 @@ I say 10% in the video. It’s my own rule, and Meta uses another number that I�
 3. Set the dates to the last two weeks. A small shop should take a whole month.
 4. Write down how many purchases came from the browser and how many from the server.
 5. Count the orders in your shop for the same days and write that next to them.
+6. Open the Event Deduplication tab and check that there’s no warning.
 
-I only mention the shop orders quickly in the video, but don’t skip step five. The two Meta lines can agree with each other perfectly and both be wrong.
+I don’t say the last two steps in the video, but don’t skip them. The two Meta lines can agree with each other perfectly and both be wrong.
 
 ## Why Meta has two lines
 
@@ -28,7 +29,7 @@ So one order gives you one browser event and one server event with the same ID, 
 
 | Browser | Server | Shop orders | What to look at |
 | --- | --- | --- | --- |
-| 98 | 100 | 101 | Nothing. This is healthy |
+| 98 | 100 | 101 | Healthy, if the deduplication tab shows no warning |
 | 71 | 100 | 101 | Ad blockers and cookie choices are a normal reason. The server fills the gap |
 | 100 | 0 | 101 | The Conversions API is off or was never connected |
 | 100 | 48 | 101 | The server is missing half of the orders. Look for a payment method or a country that it doesn’t report |
@@ -36,6 +37,8 @@ So one order gives you one browser event and one server event with the same ID, 
 | 40 | 41 | 101 | Both lines agree and both are broken |
 
 I made these up so that you can compare the pattern.
+
+Between 10% and 50% look at which line is lower. If it’s the browser, and the server matches your shop, you can leave it. If it’s the server, find out which orders are missing.
 
 Some difference is normal. Say you create an order by hand for somebody who wrote to you on Instagram. That customer never sees your checkout, so the browser has nothing to report. Payments that fail or get finished later can also move the numbers a little.
 
@@ -45,9 +48,9 @@ But when one line is double the other, or less than half of it, something is rea
 
 This one is sneaky because it makes your ads look better than they are.
 
-You install the Facebook app in your shop, and two years ago a developer also pasted the pixel code into the theme. Now every order sends two browser events. Meta says that when it gets two of the same event from the browser, [it doesn’t throw either of them away](https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events). It only removes a copy when one came from the browser and the other from the server.
+You install the Facebook app in your shop, and two years ago a developer also pasted the pixel code into the theme. Now every order sends two browser events. Meta’s documentation says that when both copies come from the browser, [it may keep both](https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events). It only removes a copy when one came from the browser and the other from the server.
 
-Remove the old code from the theme and keep the app.
+Remove the old code from the theme. On Shopify also look in Settings under Customer events, because [an old pixel can be waiting there](https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-pixel) too, and disconnect it. Keep the app and place a test order.
 
 ## Shopify changed this in November 2026
 
@@ -63,9 +66,9 @@ So if your server line is at zero and you’re on Shopify, look here first.
 
 It’s the one I use when I look at an account, and I haven’t found it in Meta’s documentation.
 
-What Meta measures is called event coverage. It’s the share of your pixel events that also arrived from the server with a matching ID, and [the goal in its documentation is 75%](https://developers.facebook.com/docs/marketing-api/conversions-api/dataset-quality-api/). My rule is stricter, but it’s easier to check with your eyes.
+What Meta measures is called event coverage. It’s the share of your pixel events that also arrived from the server with a matching ID, and [the goal in its documentation is 75%](https://developers.facebook.com/docs/marketing-api/conversions-api/dataset-quality-api/). So it’s a different check. Mine compares the totals, and Meta’s looks at whether the two events belong together. You need both.
 
-With few orders neither of them helps you. If you had nine orders and the pixel saw eight, that’s already 11%, and it may be one person with an ad blocker. Under about 50 orders, put the list from your shop next to the list in Meta and go through them one by one.
+With few orders neither of them helps you. If you had nine orders and the pixel saw eight, that’s already 11%, and it may be one person with an ad blocker. Under about 50 orders, compare day by day and then place a test order.
 
 <Plug>We can open your Events Manager together on the call and see if Meta gets your sales.</Plug>
 
