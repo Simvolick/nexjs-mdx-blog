@@ -8,22 +8,25 @@ export const contentType = "image/png";
 
 export default async function Cover() {
   const font = await readFile(path.join(process.cwd(), "src/app/fonts/manrope-semibold.woff"));
-  const photo = await readFile(path.join(process.cwd(), "src/app/klim-share.jpg"));
+  const photo = await readFile(path.join(process.cwd(), "public/klim-yadrintsev.jpg"));
+  const film = await readFile(path.join(process.cwd(), "public/allure-magda-butrym.jpg"));
   return new ImageResponse(
     <div style={{
-      width: "100%", height: "100%", background: "#faf9f5", color: "#211f1b", padding: 65,
+      width: "100%", height: "100%", background: "#fff", color: "#101112",
       display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Manrope",
     }}>
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: 500 }}>
-        <span style={{ fontSize: 36, letterSpacing: "-2px" }}>klimy.co</span>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 108, lineHeight: 1.05, letterSpacing: "-6px" }}>
-          <span>Klim</span>
-          <span style={{ color: "#973923" }}>Yadrintsev</span>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: 510, paddingLeft: 56 }}>
+        <div style={{ display: "flex", alignItems: "center", fontSize: 40, letterSpacing: "-2px", gap: 20 }}>
+          <img src={`data:image/jpeg;base64,${photo.toString("base64")}`} width={110} height={110} style={{ borderRadius: 60 }} alt="" />
+          Klim Yadrintsev
         </div>
-        <span style={{ fontSize: 36, letterSpacing: "-1px" }}>Facebook &amp; Instagram ads</span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 98, lineHeight: 1, letterSpacing: "-6px" }}>
+          <span>I run Facebook</span>
+          <span>&amp; Instagram ads.</span>
+        </div>
+        <span style={{ fontSize: 32, letterSpacing: "-1px" }}>klimy.co</span>
       </div>
-      {/* ImageResponse embeds the local JPEG at build time. */}
-      <img src={`data:image/jpeg;base64,${photo.toString("base64")}`} width={500} height={500} alt="" />
+      <img src={`data:image/jpeg;base64,${film.toString("base64")}`} width={355} height={630} alt="" />
     </div>,
     { ...size, fonts: [{ name: "Manrope", data: font, weight: 600, style: "normal" }] },
   );

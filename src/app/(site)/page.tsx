@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Gallery, type Photo } from "./gallery";
+import { Showcase } from "./showcase";
 import { Case } from "./case";
 import { Arrow, Invitation } from "./site-header";
 import { AUTHOR_PATH, PROFILES, jsonLd, person, publisher, website } from "@/content/site";
@@ -29,31 +30,61 @@ function Metric({ value, label }: { value: string; label: string }) {
   return <span className="metric"><strong>{value}</strong><span>{label}</span></span>;
 }
 
+function Artwork({ kind, photos }: { kind: string; photos: Photo[] }) {
+  return (
+    <span className={kind}>
+      {photos.map(photo => (
+        <span key={photo.src}>
+          <Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
+            loading={kind === "film" ? "eager" : "lazy"} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+const court = (
+  <span className="court">
+    <Image unoptimized src="/parkview-court.svg" width={960} height={540} alt="Drawing of a badminton racket and shuttle on a green court." />
+  </span>
+);
+
+const projects = [
+  { id: "allure-video", title: "Allure", caption: "10 sales from a 24-second ad for a Magda Butrym dress.",
+    artwork: <Artwork kind="film" photos={[film[2], film[0], film[1]]} /> },
+  { id: "elyts", title: "ELYTS", caption: "Eight years of advertising the fashion retailer I founded.",
+    artwork: <Artwork kind="looks" photos={looks} /> },
+  { id: "hong-kong-badminton", title: "Hong Kong Parkview", caption: "From an ad to a conversation about booking a badminton court.",
+    artwork: court },
+  { id: "allure-catalogue", title: "Allure", caption: "12,438 landing page views from one catalogue on Facebook and Instagram.",
+    artwork: <Artwork kind="collection" photos={collection} /> },
+];
+
 export default function Home() {
   return (
     <>
       <section className="intro" aria-labelledby="name">
-        <div>
-          <h1 id="name">Klim <em>Yadrintsev</em></h1>
-          <p>I run Facebook and Instagram ads for small and mid-sized businesses. Before I took on clients, I ran them for ELYTS, the fashion retailer I founded.</p>
+        <h1 id="name">I run Facebook<br />&amp; Instagram <span>ads.<svg viewBox="0 0 220 21" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M5 16C38 8 132 -1 210 7L216 9C138 7 62 15 9 20Z" fill="currentColor" />
+        </svg></span></h1>
+        <div className="hello">
+          <Link href={AUTHOR_PATH} className="avatar">
+            <Image src="/klim-yadrintsev.jpg" width={1040} height={1040} unoptimized preload alt="About Klim Yadrintsev" />
+          </Link>
+          <p>I’m Klim Yadrintsev. I managed a $1M annual ad budget at ELYTS, the fashion retailer I founded. Now I work with small businesses.</p>
           <div className="actions">
-            <Link className="button" href="/facebook-ads-agency">Work with me <span aria-hidden="true">→</span></Link>
-            <Link href={AUTHOR_PATH}>More about me</Link>
+            <Link href="/facebook-ads-agency">Work with me <Arrow /></Link>
+            <a href={PROFILES[0]}>LinkedIn <Arrow /></a>
           </div>
         </div>
-        <figure>
-          <Image src="/klim.webp" width={800} height={800} unoptimized preload alt="Klim Yadrintsev" />
-          <figcaption>
-            <a href={PROFILES[0]}>LinkedIn <Arrow /></a>
-            <a href={PROFILES[1]}>Instagram <Arrow /></a>
-          </figcaption>
-        </figure>
       </section>
+
+      <Showcase projects={projects} />
 
       <section id="work" className="work" aria-labelledby="selected">
         <div className="section-head">
           <h2 id="selected">Selected work</h2>
-          <Link href="/proposal">See a sample proposal <span aria-hidden="true">→</span></Link>
+          <Link href={AUTHOR_PATH}>More about me <Arrow /></Link>
         </div>
         <Case id="elyts" brand="ELYTS" category="Founder & CEO, 2015–2023"
           result={<>
@@ -61,13 +92,7 @@ export default function Home() {
             <Metric value="≈5%" label="Of revenue spent on ads" />
           </>}
           line="I ran ELYTS for eight years and managed a $1M annual ad budget. We counted completed orders to work out our cost per sale."
-          visual={
-            <span className="looks">
-              {looks.map(photo => (
-                <span key={photo.src}><Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" /></span>
-              ))}
-            </span>
-          }>
+          visual={<Artwork kind="looks" photos={looks} />}>
           <div className="context">
             <h2>Founder &amp; CEO</h2>
             <p>ELYTS · 2015–2023</p>
@@ -90,13 +115,7 @@ export default function Home() {
             <Metric value="10×" label="Return on ad spend" />
           </>}
           line="I ran a 24-second film of a Magda Butrym dress for our boutique in Saint-Jean-Cap-Ferrat. Shoppers could ask us about their size right from the ad."
-          visual={
-            <span className="film">
-              {film.map(photo => (
-                <span key={photo.src}><Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} /></span>
-              ))}
-            </span>
-          }>
+          visual={<Artwork kind="film" photos={film} />}>
           <div className="context">
             <h2>Video ad</h2>
             <p>Allure · June 2026</p>
@@ -105,11 +124,11 @@ export default function Home() {
           </div>
           <div>
             <h2>Where the ad sent people</h2>
-            <p>We ran the film on Facebook and Instagram. Both opened Instagram Direct with a choice of questions about stock, shipping or returns.</p>
+            <p>I ran the film on Facebook and Instagram. A tap opened Instagram Direct, where shoppers could ask us about stock, shipping or returns.</p>
           </div>
           <div>
             <h2>Sales and acquisition costs</h2>
-            <p>We spent $10 on customer acquisition for every $100 in sales. Ten sales is a small sample. I wouldn’t use it to predict what a bigger budget would bring in.</p>
+            <p>For every $10 we spent on ads, we took $100 in sales before costs. Ten sales is a small sample. I wouldn’t use it to predict what a bigger budget would bring in.</p>
             <Link href="/magazine/good-roas-for-meta-ads">What the 10× leaves out →</Link>
           </div>
         </Case>
@@ -119,14 +138,8 @@ export default function Home() {
             <Metric value="+129%" label="Instagram visits per 1,000 impressions vs Facebook" />
             <Metric value="12,438" label="Total landing page views" />
           </>}
-          line="Instagram brought 29 page views per 1,000 impressions to Facebook’s 13. Facebook showed the ad more than twice as often and brought more visits in total."
-          visual={
-            <span className="collection">
-              {collection.map(photo => (
-                <span key={photo.src}><Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} /></span>
-              ))}
-            </span>
-          }>
+          line="Instagram brought 29 page views per 1,000 impressions. Facebook brought 13, but showed the ad more than twice as often."
+          visual={<Artwork kind="collection" photos={collection} />}>
           <div className="context">
             <h2>Meta Ads</h2>
             <p>24 Jul – 19 Dec 2026</p>
@@ -147,12 +160,8 @@ export default function Home() {
 
         <Case id="hong-kong-badminton" brand="Hong Kong Parkview" category="Badminton"
           result={<span className="route">WhatsApp <span aria-hidden="true">→</span> CRM</span>}
-          line="For Parkview’s badminton court in Tai Tam, my work started with the ad and continued after the first message."
-          visual={
-            <span className="court">
-              <Image unoptimized src="/parkview-court.svg" width={960} height={540} alt="Drawing of a badminton racket and shuttle on a green court." />
-            </span>
-          }>
+          line="Players could ask about court times on WhatsApp. I helped the club keep track of those enquiries so staff could follow up."
+          visual={court}>
           <div className="context">
             <h2>Lead generation</h2>
             <p>Tai Tam · Hong Kong</p>
@@ -170,10 +179,22 @@ export default function Home() {
         </Case>
       </section>
 
+      <section className="service-note">
+        <h2>How I work</h2>
+        <div>
+          <p>Before we run an ad, I’ll ask what you keep from a sale. That tells us how much we can spend to win a customer, including my fee.</p>
+          <p>I write the ads, brief your designer and manage the campaigns myself. Every week we’ll look at what you spent and which enquiries turned into sales.</p>
+          <div className="actions">
+            <Link href="/facebook-ads-agency">What’s included <Arrow /></Link>
+            <Link href="/proposal">See a sample proposal <Arrow /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="reading">
         <div>
-          <h2>What I’ve written</h2>
-          <Link href="/magazine">All articles in Klimy Magazine →</Link>
+          <h2>From my magazine</h2>
+          <Link href="/magazine">Read Klimy Magazine <Arrow /></Link>
         </div>
         <div>
           <Link href="/magazine/facebook-ads-clicks-but-no-sales">I spent $673 on ads for my own shop. Nobody bought a thing.</Link>

@@ -19,9 +19,11 @@ export default function Proposal() {
       <article className="proposal">
         <div className="briefing">
           <p>Sample proposal from <Link href="/klim-yadrintsev">{AUTHOR}</Link></p>
-          <h1>One month of ads for <em>a jewellery shop</em></h1>
-          <p className="lead">When someone in your shop asks how big the hoops are, you can hold a pair up to your ear. I’d give people on Instagram the same view.</p>
-          <p className="small">The shop and figures are examples. I quote your fee in writing after we talk.</p>
+          <h1>One month of ads <em>for a jewellery shop</em></h1>
+          <div className="proposal-note">
+            <p className="lead">When someone in your shop asks how big the hoops are, you can hold a pair up to your ear. I’d give people on Instagram the same view.</p>
+            <p className="small">The shop and figures are examples. I quote your fee in writing after we talk.</p>
+          </div>
         </div>
         <section className="spread">
           <div>

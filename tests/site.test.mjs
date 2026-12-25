@@ -33,8 +33,8 @@ test("the homepage shows results with every case closed", () => {
   const intro = html.split('<section class="intro"')[1]?.split("</section>")[0];
   assert.ok(intro);
   const headline = intro.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "");
-  assert.equal(headline, "Klim Yadrintsev");
-  for (const phrase of ["Facebook and Instagram ads", "the fashion retailer I founded", "/klim.webp", "/facebook-ads-agency", "/klim-yadrintsev"]) {
+  assert.equal(headline, "I run Facebook&amp; Instagram ads.");
+  for (const phrase of ["I’m Klim Yadrintsev", "$1M annual ad budget", "the fashion retailer I founded", "small businesses", "/klim-yadrintsev.jpg", "/facebook-ads-agency", "/klim-yadrintsev"]) {
     assert.ok(intro.includes(phrase), phrase);
   }
   assert.ok(html.includes('href="https://ig.me/m/klimyadrintsev"'));
@@ -55,9 +55,21 @@ test("the homepage shows results with every case closed", () => {
   assert.doesNotMatch(html, /consulting|airtable|Ad concept|rally, Dad|175\.37|Eight Facebook receipts|719 plays|facebook\.com\/tr\?/i);
 });
 
+test("featured work leads to an existing case and describes the result without JavaScript", () => {
+  const reel = html.split('<section class="showcase"')[1]?.split("</section>")[0];
+  assert.ok(reel);
+  for (const part of ['href="#allure-video"', 'Allure', '10 sales', '24-second', '/allure-magda-butrym.jpg',
+    '/allure-portrait.webp', '/allure-detail.webp', 'Previous campaign', 'Next campaign']) {
+    assert.ok(reel.includes(part), part);
+  }
+  assert.ok(html.includes('<details id="allure-video">'));
+  assert.match(html, /I write the ads, brief your designer and manage the campaigns myself/);
+});
+
 test("the homepage tells search engines who runs the site", () => {
   const { "@graph": graph } = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.deepEqual(graph.map(item => item["@type"]), ["WebSite", "Organization", "Person"]);
+  assert.equal(graph[2].image, "https://www.klimy.co/klim-yadrintsev.jpg");
   for (const key of ["name", "url", "logo", "sameAs"]) assert.ok(graph[1][key]?.length, key);
 });
 
@@ -93,7 +105,7 @@ test("sharing image, portrait and case images are publicly served", async () => 
   const drawing = await fetch(origin + "/parkview-court.svg");
   assert.match(drawing.headers.get("content-type"), /^image\/svg/);
   assert.ok((await drawing.text()).includes("<svg"));
-  await Promise.all([preview, "/klim.webp", "/allure-catalogue.jpg", "/allure-magda-butrym.jpg",
+  await Promise.all([preview, "/klim-yadrintsev.jpg", "/klim-at-work.webp", "/allure-catalogue.jpg", "/allure-magda-butrym.jpg",
     "/allure-tee.webp", "/allure-shorts.webp", "/allure-portrait.webp", "/allure-detail.webp",
     "/elyts-street.webp", "/elyts-tailoring.webp", "/elyts-sport.webp", "/badminton-hong-kong.webp"].map(async path => {
     const response = await fetch(origin + path);
@@ -142,6 +154,7 @@ test("every indexed page has its own title, description, canonical and working l
     titles.add(title);
     assert.ok(description.length >= 50 && description.length <= 165, path + ": description of " + description.length);
     assert.equal(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1].replace("https://www.klimy.co", "") || "/", path);
+    assert.doesNotMatch(html, /\/klim\.webp/);
     assert.equal(html.match(/<h1[\s>]/g)?.length, 1, path + " h1");
     assert.doesNotMatch(html, /noindex/, path);
     const shared = name => text(html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1] ?? "");

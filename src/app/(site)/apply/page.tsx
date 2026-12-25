@@ -17,7 +17,7 @@ export default async function Apply({ searchParams }: Props) {
   const start = (await searchParams).start === "1";
   return (
     <section className="apply">
-      <Image src="/klim.webp" width={114} height={114} unoptimized alt="Klim Yadrintsev" />
+      <Image src="/klim-yadrintsev.jpg" width={114} height={114} unoptimized alt="Klim Yadrintsev" />
       <div className="essay">
         <h1>{start ? START : <>Let’s talk about <em>your ads.</em></>}</h1>
         <p className="lead">{start

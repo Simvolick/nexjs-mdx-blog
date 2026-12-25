@@ -18,20 +18,20 @@ export default function AuthorPage() {
     <>
       <article className="profile">
         <aside>
-          <Image src="/klim.webp" width={800} height={800} unoptimized preload alt={AUTHOR} />
+          <Image src="/klim-at-work.webp" width={1860} height={1240} unoptimized preload alt={AUTHOR} />
           <h2>{AUTHOR}</h2>
           <a href={PROFILES[0]}>LinkedIn <Arrow /></a>
           <a href={PROFILES[1]}>Instagram <Arrow /></a>
         </aside>
         <div className="essay">
-          <h1>Hi, I’m <em>Klim.</em></h1>
-          <p className="lead">I spent 15 years in fashion retail. You can learn a lot about advertising from a dress that comes back in the post.</p>
-          <p>Say you order the same dress in two sizes and send one back. The purchase value in my ad account can still include both dresses. Only one of them paid for the ad.</p>
-          <p>That’s why I ask shop owners how much they keep on an order once the returns are in. It changes what we can afford to pay for the next customer.</p>
+          <h1>Hi, I’m Klim.</h1>
+          <p className="lead">I spent 15 years in fashion retail. One thing I learned about Facebook ads came from the returns pile.</p>
+          <p>Say you order the same dress in two sizes and send one back. My ad account can still show the value of both dresses. Only one of them paid for the ad.</p>
+          <p>So when I sit down with a shop owner, I ask how much they keep from an order once the returns are in. That changes what we can afford to spend on the next customer.</p>
 
           <h2>Eight years at ELYTS</h2>
-          <p>I founded <Link href="/#elyts">ELYTS</Link> in 2015 and ran it until 2023. We had a million dollars a year to spend on advertising. I ran Facebook ads for the shop and had to decide how much of that budget to put back into them.</p>
-          <p>One summer we ran a test to bring back people who’d already visited us. We could see who came back and saved an item. To work out what a sale cost, we counted the orders people actually completed.</p>
+          <p>I founded <Link href="/#elyts">ELYTS</Link> in 2015 and ran it until 2023. I managed an annual advertising budget of $1 million and ran our Facebook campaigns myself.</p>
+          <p>One summer we tried to bring back people who’d already browsed our shop. I could see how many came back to save a jacket or a pair of shoes. When it came time to decide what to spend the next week, I looked at the cost of a completed order.</p>
           <figure>
             <div className="archive">
               <Image src="/elyts-street.webp" width={358} height={576} alt="White tunic and jeans" unoptimized />
@@ -40,7 +40,7 @@ export default function AuthorPage() {
             </div>
             <figcaption>Three looks from our ELYTS newsletter, 15 June 2020.</figcaption>
           </figure>
-          <p>For a while I had two jobs. From 2022 to 2025 I was also CEO of Querion.ai. We built search software for online stores. Say you type “navy blazer” into a shop’s search bar. We worked on which products you’d see and in what order.</p>
+          <p>My next job overlapped with ELYTS. From 2022 to 2025 I was CEO of Querion.ai, where we built search software for online stores. When you typed “navy blazer” into a shop’s search bar, we helped decide which products you’d see first.</p>
 
           <h2>Two shops, one summer</h2>
           <p>In June 2026 I ran <Link href="/#allure-video">a short film of a dress</Link> for Allure, our boutique in Saint-Jean-Cap-Ferrat. The ad opened a conversation on Instagram. Ten sales brought in ten times what we spent on ads.</p>
@@ -48,10 +48,10 @@ export default function AuthorPage() {
           <p>I still can’t tell you why nobody bought. I was running eight ad sets and hadn’t written down how much I was prepared to lose. Today I’d set that limit first, then pick up my phone and buy something from my own shop.</p>
           <Link className="read-on" href="/magazine/facebook-ads-clicks-but-no-sales">Read what happened at Sfilato →</Link>
 
-          <h2>“Ok, deep breath”</h2>
-          <p>That’s how I started the <a href="https://www.linkedin.com/feed/update/urn:li:activity:7541066613308194816/">LinkedIn post</a> where I asked people to introduce me to business owners who needed help with ads. I’d been in e-commerce for 15 years and I still found that post scary to write.</p>
-          <p>Today I write and run Facebook and Instagram ads for small and mid-sized businesses. Some customers need to ask a question before they’ll book. For a <Link href="/#hong-kong-badminton">badminton court in Hong Kong</Link>, we sent players straight to the club on WhatsApp.</p>
-          <p>I write about this work in <Link href="/magazine">Klimy Magazine</Link>. I give dates for my own figures, link to other people’s research and mark corrections on the article. You’ll also see an invitation to <Link href="/facebook-ads-agency">work with me</Link> in each article.</p>
+          <h2>Taking on clients</h2>
+          <p>“Ok, deep breath” is how I opened the <a href="https://www.linkedin.com/feed/update/urn:li:activity:7541066613308194816/">LinkedIn post</a> asking for introductions to business owners. After years of advertising my own shops, I was finally advertising myself.</p>
+          <p>Today I write and run ads for small and mid-sized businesses. Some of the most interesting work starts after someone taps the ad. For a <Link href="/#hong-kong-badminton">badminton court in Hong Kong</Link>, that meant helping the club keep track of players asking about court times on WhatsApp.</p>
+          <p>You can <Link href="/facebook-ads-agency">see what I do for clients</Link> or read my <Link href="/proposal">sample proposal for a jewellery shop</Link>. I write about my own campaigns in <Link href="/magazine">Klimy Magazine</Link>.</p>
         </div>
       </article>
       <Invitation />

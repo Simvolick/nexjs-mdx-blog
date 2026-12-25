@@ -45,7 +45,7 @@ export default async function Story({ params }: Props) {
         <h1>{article.title}</h1>
         <p className="dek">{article.dek}</p>
         <div className="signed">
-          <Image unoptimized src="/klim.webp" width={44} height={44} alt="" />
+          <Image unoptimized src="/klim-yadrintsev.jpg" width={44} height={44} alt="" />
           <div>
             By <Link href={AUTHOR_PATH}>{AUTHOR}</Link><br />
             <time dateTime={article.published}>{longDate(article.published)}</time>
@@ -63,7 +63,7 @@ export default async function Story({ params }: Props) {
         <Offer page={article.slug} {...article.offer} />
       </div>
       <aside className="author-box">
-        <Image unoptimized src="/klim.webp" width={72} height={72} alt="" />
+        <Image unoptimized src="/klim-yadrintsev.jpg" width={72} height={72} alt="" />
         <p><Link href={AUTHOR_PATH}>{AUTHOR}</Link> founded the fashion retailer ELYTS, ran it for eight years and managed a $1M annual ad budget there. He now runs Facebook and Instagram ads for owners of small businesses.</p>
       </aside>
       <section className="more">

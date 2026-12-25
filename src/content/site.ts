@@ -23,7 +23,7 @@ export const person = {
   "@id": `${SITE}${AUTHOR_PATH}#person`,
   name: AUTHOR,
   url: `${SITE}${AUTHOR_PATH}`,
-  image: `${SITE}/klim.webp`,
+  image: `${SITE}/klim-yadrintsev.jpg`,
   jobTitle: "Facebook and Instagram ads manager",
   sameAs: PROFILES,
 };

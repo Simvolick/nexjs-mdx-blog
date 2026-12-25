@@ -19,8 +19,8 @@ export default function Agency() {
     <>
       <section className="pitch">
         <div>
-          <h1>I’ll run your <em>Facebook and Instagram ads.</em></h1>
-          <p className="lead">You’ll talk to me on the first call. I’m also the person who writes the copy, sets the budget with you and checks what sold.</p>
+          <h1>Managing your <em>Facebook &amp; Instagram ads.</em></h1>
+          <p className="lead">You work with me directly. I write the ads, brief your designer and run the campaigns in your account. Every week we look at what sold.</p>
           <div className="actions">
             <Link className="button" href="/apply">Book a free call <span aria-hidden="true">→</span></Link>
             <Link href="/proposal">See a sample proposal</Link>
@@ -35,7 +35,7 @@ export default function Agency() {
       <section className="spread">
         <h2>Before we spend anything</h2>
         <div className="essay">
-          <p>I work directly with owners of businesses with up to 40 people. On our free 30-minute call, tell me about the last customer you’d love to have ten more of. What did they buy? How much was left after you delivered it?</p>
+          <p>I work with owners of businesses with up to 40 people. On our free 30-minute call, tell me about a customer you’d like ten more of. What did they buy? How much was left after you delivered it?</p>
           <p>For a shop, I’ll ask about returns. For a business that takes bookings, I’ll ask how many people who enquire end up paying. We can look through your current ad account together.</p>
           <p>You’ll leave with a strategy you can use yourself, including which ads to keep, what to test first and how much to risk. Sometimes my advice is to hold off, especially if you’re still trying to make your first sale.</p>
         </div>
@@ -47,9 +47,9 @@ export default function Agency() {
           <h3>Choosing what to advertise</h3>
           <p>At Allure, a shopper watching our dress film could tap to ask about stock. For the <Link href="/#allure-catalogue">catalogue ad</Link>, I wanted people to see the price of each piece and go straight to the shop. We’ll choose a next step that fits how your customers buy.</p>
           <h3>Writing and running the ads</h3>
-          <p>You send photos, video and any ads you’ve run before. I write the copy, brief your designer and set up the campaigns in your account. I check that a test purchase registers or a message reaches the right person. You approve the ads and the spending limit before I switch them on.</p>
+          <p>You send photos, video and any ads you’ve run before. I put the campaign together and check that a test purchase registers or a message reaches the right person. You approve the ads and the spending limit before I switch them on.</p>
           <h3>Deciding what to change</h3>
-          <p>Every week I send a short update with spend, sales and the next change I’m proposing. For bookings, we’ll go through the enquiries with whoever answers them. At <Link href="/#hong-kong-badminton">Hong Kong Parkview</Link> that meant following a WhatsApp conversation all the way into the club’s customer records.</p>
+          <p>My weekly update covers what we spent, what came in and what I’d change next. For bookings, we’ll go through the enquiries with whoever answers them. At <Link href="/#hong-kong-badminton">Hong Kong Parkview</Link> that meant following a WhatsApp conversation all the way into the club’s customer records.</p>
         </div>
       </section>
 
@@ -60,7 +60,7 @@ export default function Agency() {
           <p>You keep the ad account, its history and your customer data. Your team supplies the photos and video. We agree separately on any design work you need.</p>
           <p>I can’t promise a return. We agree up front on how much we’re willing to spend before we stop and look at what happened.</p>
           <div className="actions">
-            <Link className="button" href="/proposal">Try the sample proposal <span aria-hidden="true">→</span></Link>
+            <Link className="button" href="/proposal">Calculate your break-even point <span aria-hidden="true">→</span></Link>
             <Link href={AUTHOR_PATH}>My background</Link>
           </div>
         </div>
