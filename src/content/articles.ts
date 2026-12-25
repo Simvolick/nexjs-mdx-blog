@@ -679,6 +679,7 @@ export const articles: Article[] = [
     ],
     keyword: "good roas for meta ads",
     published: "2026-12-22",
+    updated: "2026-12-25",
     minutes: 6,
     hero: {
       src: "/magazine/dress-film.jpg",
