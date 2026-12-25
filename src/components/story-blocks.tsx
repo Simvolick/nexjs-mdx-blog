@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { bookingFrom, CALL, CALL_GIFT, INSTAGRAM_DM } from "@/content/site";
+import { Player } from "@/components/player";
+import { bookingFrom, CALL, CALL_GIFT, INSTAGRAM_DM, INSTAGRAM } from "@/content/site";
+import { embedUrl, findVideo, posterOf, watchUrl } from "@/content/videos";
 
 export function Figure({ src, alt, width, height, wide, small, children }: {
   src: string; alt: string; width: number; height: number; wide?: boolean; small?: boolean; children?: ReactNode;
@@ -38,6 +40,26 @@ export function Bars({ title, rows, strong = 0, note }: {
       ))}
       {note && <figcaption>{note}</figcaption>}
     </figure>
+  );
+}
+
+/** The short video a story grew out of, with its words for people who can’t play sound. */
+export function Video({ id, children }: { id: string; children?: ReactNode }) {
+  const { title, seconds, transcript } = findVideo(id);
+  return (
+    <aside className="video" aria-label="Video">
+      <Player title={title} poster={posterOf(id)} watch={watchUrl(id)} embed={embedUrl(id)} />
+      <div>
+        <h2>{title}</h2>
+        <p className="length">{seconds} seconds, with sound</p>
+        {children && <div className="about">{children}</div>}
+        <p className="links"><a href={watchUrl(id)}>Watch on YouTube</a><a href={INSTAGRAM}>Follow me on Instagram</a></p>
+        <details>
+          <summary>Read what I say in the video</summary>
+          {transcript.map((text) => <p key={text}>{text}</p>)}
+        </details>
+      </div>
+    </aside>
   );
 }
 

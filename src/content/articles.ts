@@ -40,12 +40,150 @@ export type Article = {
   updated?: string;
   minutes: number;
   hero: { src: string; alt: string; credit: string };
+  /** YouTube id of the short video this story expands on. Its details live in videos.json. */
+  video?: string;
   related: string[];
   offer: { title: string; text: string };
 };
 
 /** Newest or most important first: the first entry leads the magazine. */
 export const articles: Article[] = [
+  {
+    slug: "alex-hormozi-750-ads",
+    seoTitle: "Alex Hormozi’s 750 Ads Formula, for a Small Business",
+    title: "Hormozi’s formula makes 750 ads. Meta lets most small businesses run 250.",
+    dek: "He gave it to a company that spent $200,000 a month. This is the version for one phone and $50 a day.",
+    description: "Alex Hormozi’s 750 ads formula explained: hooks, meats and CTAs, why it breaks on a small budget, and how to film ten good ads in one afternoon.",
+    topic: "facebook-ads",
+    also: [
+      "opinion",
+    ],
+    keyword: "alex hormozi 750 ads",
+    published: "2026-12-25",
+    minutes: 6,
+    video: "a5rDXmkHijQ",
+    hero: {
+      src: "/magazine/clapperboard.jpg",
+      alt: "Illustration of a clapperboard next to six strips of film",
+      credit: "Illustration for Klimy Magazine.",
+    },
+    related: [
+      "customer-avatar-example",
+      "how-many-ads-per-ad-set",
+      "facebook-ads-for-clothing-brands",
+    ],
+    offer: {
+      title: "If you don’t know what to film first",
+      text: "Tell me what you sell and who buys it, and we’ll plan your first ads together on the call.",
+    }
+  },
+  {
+    slug: "facebook-pixel-not-tracking-purchases",
+    seoTitle: "Facebook Pixel Not Tracking Purchases? Check This First",
+    title: "Two lines in Events Manager show if your Facebook pixel is broken",
+    dek: "Compare them with the orders in your shop. It takes about five minutes, and you should do it before you change any ad.",
+    description: "Facebook pixel not tracking purchases? Compare browser events, server events and shop orders, see what each pattern means and what to fix first.",
+    topic: "facebook-ads",
+    keyword: "facebook pixel not tracking purchases",
+    published: "2026-12-25",
+    minutes: 6,
+    video: "xWoWsQCHPm8",
+    hero: {
+      src: "/magazine/two-jugs.jpg",
+      alt: "Illustration of two measuring jugs, one blue and one red, filled to almost the same line",
+      credit: "Illustration for Klimy Magazine.",
+    },
+    related: [
+      "facebook-ads-clicks-but-no-sales",
+      "facebook-ads-not-working",
+      "good-cost-per-purchase-facebook-ads",
+    ],
+    offer: {
+      title: "If your numbers don’t match",
+      text: "Show me your Events Manager and your orders. We’ll find out which sales Meta doesn’t see and what has to be fixed.",
+    }
+  },
+  {
+    slug: "customer-avatar-example",
+    seoTitle: "Customer Avatar Example: Who Is Your Facebook Ad For?",
+    title: "Before you film the ad, write down who it’s for",
+    dek: "Five lines about one real customer help you more than two pages with a name and a favourite magazine.",
+    description: "A customer avatar example you can copy for Facebook ads: the five things to write down, where to find them and how to turn them into one ad.",
+    topic: "facebook-ads",
+    keyword: "customer avatar example",
+    published: "2026-12-25",
+    minutes: 5,
+    video: "DLfsZvhcWNs",
+    hero: {
+      src: "/magazine/five-letterboxes.jpg",
+      alt: "Illustration of five letterboxes in a row, with a letter in the only red one",
+      credit: "Illustration for Klimy Magazine.",
+    },
+    related: [
+      "alex-hormozi-750-ads",
+      "how-many-ads-per-ad-set",
+      "facebook-ads-for-clothing-brands",
+    ],
+    offer: {
+      title: "If your ads talk to everybody",
+      text: "Bring your best and your worst ad. We’ll look at who they speak to and what I would change.",
+    }
+  },
+  {
+    slug: "how-many-ads-per-ad-set",
+    seoTitle: "How Many Ads per Ad Set? Keep New Ads Away From Winners",
+    title: "Don’t put the new ad next to the one that sells",
+    dek: "Three or four ads in an ad set are enough. Give the new ones their own place, if your budget can pay for it.",
+    description: "How many ads per ad set on Facebook? Three or four. Why a new ad can restart learning, how to test in packs and what budget you need for it.",
+    topic: "facebook-ads",
+    keyword: "how many ads per ad set",
+    published: "2026-12-25",
+    minutes: 6,
+    video: "FJiD2yY2GZM",
+    hero: {
+      src: "/magazine/two-fishbowls.jpg",
+      alt: "Illustration of a large and a small fishbowl standing apart, with one fish in each",
+      credit: "Illustration for Klimy Magazine.",
+    },
+    related: [
+      "customer-avatar-example",
+      "alex-hormozi-750-ads",
+      "facebook-ads-clicks-but-no-sales",
+    ],
+    offer: {
+      title: "If you’re afraid to touch the ad that works",
+      text: "We’ll look at your ad sets together and plan where the next ads should go.",
+    }
+  },
+  {
+    slug: "good-cost-per-purchase-facebook-ads",
+    seoTitle: "What Is a Good Cost per Purchase on Facebook Ads?",
+    title: "Would you pay $100 for a customer when the shop next door pays $20?",
+    dek: "It can be the better deal if she comes back. First check that she really does, and that you have the cash to wait.",
+    description: "What is a good cost per purchase on Facebook ads? Compare a $20 and a $100 customer, count your repeat orders and find the most you can pay.",
+    topic: "crm",
+    also: [
+      "facebook-ads",
+    ],
+    keyword: "what is a good cost per purchase facebook ads",
+    published: "2026-12-25",
+    minutes: 6,
+    video: "P_Wau_2Z0dI",
+    hero: {
+      src: "/magazine/boomerang.jpg",
+      alt: "Illustration of a red boomerang flying back over green hills",
+      credit: "Illustration for Klimy Magazine.",
+    },
+    related: [
+      "good-roas-for-meta-ads",
+      "loyalty-strategies-fashion-brands",
+      "facebook-ads-cost",
+    ],
+    offer: {
+      title: "If you don’t know what a customer is worth",
+      text: "We can work it out from your own orders, and then you’ll know what your ads are allowed to cost.",
+    }
+  },
   {
     slug: "facebook-ads-clicks-but-no-sales",
     seoTitle: "Facebook Ads: Clicks but No Sales After Spending $673",

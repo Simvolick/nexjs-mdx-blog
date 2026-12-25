@@ -1,0 +1,61 @@
+{
+  "xWoWsQCHPm8": {
+    "title": "How to see if your Facebook pixel is broken",
+    "description": "Klim Yadrintsev compares browser and server purchase events in Meta’s Events Manager to see if a pixel is healthy. The figures on screen are demo data.",
+    "published": "2026-12-22T08:39:46-08:00",
+    "seconds": 70,
+    "transcript": [
+      "This is the easiest way to see if your pixel in Facebook is broken. First, go to Events Manager and click on the last conversion that you have in your list. For most people, it’s going to be purchase data. Once you’re there, filter out by two weeks. I’m using one month here.",
+      "And then we’re going to do two things. First, I’m going to click and look at the parity of the blue line and the dark blue line. This is the difference between Conversions API and what your pixel shows. Browser events are your pixel data, and the Conversions API is the server data. These events should match exactly, or at least have a less than 10% difference.",
+      "As you can see, we have 10,000 purchases here, and the server-side data is 9,800, which is a good spot. We have less than 10% difference between each other, which shows that our pixel is healthy.",
+      "Why do we have a discrepancy? Because we have draft orders. We can have issues on the payment side. We can have issues processing the CRM. So sometimes there is a difference, and it’s okay. But if you see twice the difference or less than 50%, for example, in one of the orders, that’s a big problem.",
+      "You have a problem like that? Drop a comment down below, and I will DM you telling you how you can fix it, and we can work it through together."
+    ]
+  },
+  "a5rDXmkHijQ": {
+    "title": "Alex Hormozi’s formula for making ads, explained",
+    "description": "Klim Yadrintsev explains Alex Hormozi’s way of making ads in parts: 50 hooks, three to five meats and one to three calls to action, filmed in one session.",
+    "published": "2026-12-25T03:16:03-08:00",
+    "seconds": 102,
+    "transcript": [
+      "Here is how Alex Hormozi took a company’s Meta ads from this to this. Every ad has three parts. Hook, meat, CTA. But instead of making only one ad, you write 50 hooks, then three to five meats, then one to three CTAs. Mix them together and that’s 150 to 750 ads a week. Exactly the variety Andromeda wants.",
+      "Four steps. And step four is the secret to the 750. Step one, write 50 hooks. There are five places to find them. One, winning hooks from your best ads. Two, hooks from your own organic content. Three, winning hooks from other brands’ ads. Four, hooks from other creators’ organic content. Five, the ad library on each platform.",
+      "Now, most media buyers stop there. Here’s the part nobody does. Hit every level of awareness. Unaware, problem aware, solution aware, product aware, most aware. Spread your 50 across all five or go deep on one depending on who you target.",
+      "Step two, write three to five meats. The meat educates them on the offer, the product, the solution, or the problem. Use the five formats behind the best ads: demo, testimonial, education, story, and faceless.",
+      "Step three, write one to three CTAs. A good CTA tells them exactly five things. What to do, why it matters, when to do it, how easy it is, and what happens next.",
+      "Last step, and that’s the one that makes the 750. Film every hook, every meat, and every CTA in one filming session. Then edit them together. 50 hooks times five meats times three CTAs. 750 ads from one shooting session. If you want to work together, DM me here or leave a comment down below."
+    ]
+  },
+  "P_Wau_2Z0dI": {
+    "title": "$100 or $20 for a client who buys five times",
+    "description": "Klim Yadrintsev on why the price of a new customer matters less when that customer comes back and buys five times.",
+    "published": "2026-12-05T07:09:32-08:00",
+    "seconds": 20,
+    "transcript": [
+      "What’s the difference between spending $100 per client and spending $20 per client if you know that the client will come back and buy five times? You just need to understand how to work with CRM. You need to make sure the client comes back, comes back every month or every two months depending on your model. That is the power of CRM and the power of retention-based marketing in Facebook ads."
+    ]
+  },
+  "FJiD2yY2GZM": {
+    "title": "Facebook ads can be hard: the three things I focus on",
+    "description": "Klim Yadrintsev on three habits for Facebook ads: know who the ad is for, keep new ads in separate packs and follow up after the sale.",
+    "published": "2026-12-23T23:03:28-08:00",
+    "seconds": 42,
+    "transcript": [
+      "I wasted tens of thousands of dollars running my own Facebook ads with getting zero purchases. But in the end, I found how to do it and did them so well that our ROI was around 10 and we had around 1 million in sales monthly.",
+      "First one is focusing avatar and understanding who we target and who the exact ad is for. Second is separating new ads from the old ones using the pack system, where we put separate ads into separate packs, and each time we add a new one, we create a new pack. The third thing is super simple, is to always follow up with the client when he already made the sale.",
+      "If you want to work with us or this sounds interesting, make sure to leave a comment down below or DM me."
+    ]
+  },
+  "DLfsZvhcWNs": {
+    "title": "Why every ad needs an avatar",
+    "description": "Klim Yadrintsev on customer avatars: decide which person an ad is for before you make it, then look at your worst and best ads again.",
+    "published": "2026-12-23T09:16:26-08:00",
+    "seconds": 53,
+    "transcript": [
+      "I quit my multi-million dollar e-commerce to just do ads and to tell you that avatars is the best thing you can do to your business in terms of increasing your revenue and not wasting money. If you’re doing ads and you don’t have avatar specified, you’re not knowing who you will target.",
+      "As well as that, Facebook and Meta and Instagram are targeting through Andromeda algorithm only those who you specified you make content for. So if your, for example, creative ad is not targeting specifically women over 35, but your product is specifically made for them, you’re wasting your money, and you should think about all your ads, all your creative in terms of this.",
+      "You should look at your worst performing ads and see how you can tweak it, and the best performing ads, how you can scale and make more of the same.",
+      "If you want to learn more or work with me, you can always drop a comment down below or DM me here directly, and we’ll go through your ads manager and we’ll see all your ads and see where the creative is and how you structure it."
+    ]
+  }
+}
