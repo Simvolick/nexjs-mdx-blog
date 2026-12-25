@@ -214,16 +214,17 @@ export const articles: Article[] = [
   },
   {
     slug: "marketing-agency-cost-per-month",
-    seoTitle: "How Much Does a Marketing Agency Cost per Month in 2026?",
-    title: "The agency quotes £1,500 a month. Plan for £2,700.",
+    seoTitle: "How Much Does a Marketing Agency Cost per Month in the UK?",
+    title: "The agency quotes £1,500 a month. With ads, plan for £2,700.",
     dek: "The fee is only the first line of the bill. Here are UK and US prices by service, and a quick way to see if your business can carry them.",
-    description: "How much a marketing agency costs per month in 2026: UK and US prices by service, what the quote leaves out and how many new customers cover the bill.",
+    description: "What a UK marketing agency costs per month: £500 to £3,500 for one service, from £3,500 for all of them, and what a £1,500 quote leaves out.",
     topic: "opinion",
     also: [
       "facebook-ads"
     ],
     keyword: "how much does a marketing agency cost per month",
     published: "2026-12-22",
+    updated: "2026-12-25",
     minutes: 6,
     hero: {
       src: "/magazine/long-receipt.jpg",
@@ -408,7 +409,7 @@ export const articles: Article[] = [
   {
     slug: "facebook-ads-not-working",
     seoTitle: "Facebook Ads Not Working? What to Check, in Order",
-    title: "Your Facebook ads stopped working. Look at three numbers first.",
+    title: "Facebook ads not working? Look at three numbers first.",
     dek: "Two accounts can have the same bad month for opposite reasons. New photos fix one of them and do nothing for the other.",
     description: "Facebook ads not working anymore? How to find out if the ad, the website or the price of views is the problem, and what to change first.",
     topic: "facebook-ads",
@@ -463,7 +464,7 @@ export const articles: Article[] = [
   },
   {
     slug: "google-ads-vs-facebook-ads-small-business",
-    seoTitle: "Google Ads vs Facebook Ads for Small Business: 2026 Costs",
+    seoTitle: "Google Ads vs Facebook Ads for Small Business: Cost per Lead",
     title: "Google leads cost more in 13 trades out of 14, and you may still want them",
     dek: "A real estate lead costs $13.74 on Facebook and $102.51 on Google. That doesn’t tell you yet what a customer costs.",
     description: "Google Ads vs Facebook Ads for small business: what a lead costs on each in 13 trades in 2026, and how to choose one when the budget is small.",
@@ -488,13 +489,14 @@ export const articles: Article[] = [
   },
   {
     slug: "instagram-ads-cost",
-    seoTitle: "How Much Do Instagram Ads Cost in 2026? Per Day and Month",
+    seoTitle: "How Much Do Instagram Ads Cost? Per Day and per Month",
     title: "What $5, $20 and $50 a day buys you on Instagram",
-    dek: "Visitors, likely sales and the price of one sale, for each budget.",
-    description: "How much Instagram ads cost in 2026: what $5 to $50 a day brings in visitors and sales, prices per click and view, and a first month to copy.",
+    dek: "Clicks, likely sales and the price of one sale, for each budget.",
+    description: "How much Instagram ads cost: $0.50 to $1.20 for a click to your website, what $5 to $50 a day buys, and a first month you can copy.",
     topic: "facebook-ads",
     keyword: "how much do instagram ads cost",
     published: "2026-12-22",
+    updated: "2026-12-25",
     minutes: 5,
     hero: {
       src: "/magazine/phone-coins.jpg",
@@ -514,12 +516,13 @@ export const articles: Article[] = [
   {
     slug: "commission-only-marketing-agency",
     seoTitle: "Commission-Only Marketing Agency: What It Really Costs",
-    title: "“Only pay for results” can cost more than a monthly fee",
+    title: "A commission-only marketing agency can cost more than a monthly fee",
     dek: "In this example the shop sells £10,000 more a month, and the owner has £1,000 less, before paying for the ads.",
     description: "A commission-only marketing agency sounds free of risk. A worked example of what it can cost, what to agree in writing and when it is a fair deal.",
     topic: "opinion",
     keyword: "commission only marketing agency",
     published: "2026-12-22",
+    updated: "2026-12-25",
     minutes: 6,
     hero: {
       src: "/magazine/big-slice.jpg",
@@ -669,7 +672,7 @@ export const articles: Article[] = [
   },
   {
     slug: "good-roas-for-meta-ads",
-    seoTitle: "Good ROAS for Meta Ads: How to Work Out Your Own",
+    seoTitle: "What Is a Good ROAS for Meta Ads? Work Out Your Own",
     title: "What’s a good return on Facebook ads for your shop?",
     dek: "At Allure, our dress ad brought in $10 for every $1 we spent. Use your own margin and return rate to see what your ads need to earn.",
     description: "What is a good ROAS for Meta ads? Use your own margin and returns to work out your break-even point and see how I judged a 10× return at Allure.",
@@ -699,7 +702,7 @@ export const articles: Article[] = [
   {
     slug: "facebook-ads-vs-instagram-ads",
     seoTitle: "Facebook Ads vs Instagram Ads: 717,342 Impressions Compared",
-    title: "Instagram beat Facebook by 129% per view. I would still pay for both.",
+    title: "Facebook ads vs Instagram ads: Instagram won by 129% per view",
     dek: "One ad for our boutique, 717,342 impressions, nearly five months. Facebook still brought slightly more visits in total.",
     description: "Facebook ads vs Instagram ads, using our own boutique’s figures. The same ad had 717,342 impressions and got 129% more visits per view on Instagram.",
     topic: "facebook-ads",
