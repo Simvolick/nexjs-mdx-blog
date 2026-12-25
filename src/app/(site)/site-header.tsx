@@ -37,6 +37,7 @@ export function SiteFooter() {
       <nav aria-label="Contact">
         <a href={PROFILES[0]}>LinkedIn <Arrow /></a>
         <a href={PROFILES[1]}>Instagram <Arrow /></a>
+        <a href={PROFILES[2]}>YouTube <Arrow /></a>
         <Link href="/privacy">Privacy</Link>
       </nav>
     </footer>

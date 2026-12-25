@@ -27,8 +27,12 @@ export default function Agency() {
           </div>
         </div>
         <figure>
-          <Image unoptimized src="/allure-magda-butrym.jpg" alt="A model on the quay in the Magda Butrym dress we advertised for Allure" width={1080} height={1920} preload />
-          <figcaption><Link href="/#allure-video">The 24-second film I ran for Allure, June 2026 →</Link></figcaption>
+          <div className="products">
+            <Image unoptimized src="/allure-catalogue.jpg" alt="Sporty & Rich outfit from the Allure catalogue ad" width={768} height={1109} preload />
+            <Image unoptimized src="/allure-tee.webp" alt="The top from the look" width={768} height={1109} />
+            <Image unoptimized src="/allure-shorts.webp" alt="Matching shorts" width={768} height={1109} />
+          </div>
+          <figcaption><Link href="/#allure-catalogue">How the Allure catalogue ad worked →</Link></figcaption>
         </figure>
       </section>
 

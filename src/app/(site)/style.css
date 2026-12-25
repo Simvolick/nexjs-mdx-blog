@@ -67,6 +67,7 @@ a svg:not(.mark) { width: 1.11em; height: 1.11em; flex-shrink: 0 }
 .still .looks span { position: relative }
 .still .looks img { position: absolute; width: 114%; height: auto; top: 0; left: -7%; transform: translateY(-6.3%) }
 .still .looks span:nth-child(2) img { transform: translateY(-3.3%) }
+.still:has(.looks)::after { background: linear-gradient(0deg, #0c0b0ad1, transparent 46%), linear-gradient(29deg, #0f0b08a3, transparent 46%) }
 .still:has(.collection)::after { background: linear-gradient(0deg, #050505d6, #05050572 24%, transparent 54%), linear-gradient(27deg, #10101091, transparent 45%) }
 .film img { object-position: center 45% }
 .still .film span:nth-child(2) img { object-position: center 36% }
@@ -83,7 +84,7 @@ a svg:not(.mark) { width: 1.11em; height: 1.11em; flex-shrink: 0 }
 .controls { right: var(--inset); gap: 10px }
 .controls span { font-size: 14px; font-weight: 540; gap: 12px; margin-right: 18px; font-variant-numeric: tabular-nums }
 .controls i { width: 48px; height: 1px; background: #ffffffab }
-.controls button { width: 52px; aspect-ratio: 1; border-radius: 50%; justify-content: center; border: 1px solid #ffffffaa; background: #0001 }
+.controls button { width: 52px; aspect-ratio: 1; border-radius: 50%; justify-content: center; border: 1px solid #ffffffaa; background: #0002 }
 .controls button:hover, .controls button:focus-visible { background: white; color: var(--ink) }
 .controls button:first-of-type svg { transform: rotate(180deg) }
 .work, .reading, .invitation { margin-top: clamp(86px, 9vw, 163px) }
@@ -145,6 +146,12 @@ footer { padding-block: 50px }
   @keyframes arrive { from { opacity: .68; transform: scale(1.018) } }
   .credit svg { transition: transform .32s ease }
   .showcase-link:hover .credit svg { transform: translate(12%, -12%) }
+}
+@media (min-width: 1101px) and (min-aspect-ratio: 5/3) {
+  .mast { padding-block: 1.25vw }
+  .intro { padding-block: 1.95vw 3.1vw }
+  .showcase { aspect-ratio: 3.23 }
+  .still .film span:nth-child(2) img { object-position: center 29% }
 }
 @media (max-width: 1100px) {
   .intro { grid-template-columns: 63% 34%; padding-block: 42px 56px }
@@ -208,7 +215,7 @@ footer { padding-block: 50px }
   .still .looks span:nth-child(2) { display: none }
   .still .film span:first-child { display: none }
   .still::after { background: linear-gradient(0deg, #000b, #0008 35%, transparent 70%) }
-  .still:has(.collection)::after { background: linear-gradient(0deg, #000a, #0008 39%, transparent 77%) }
+  .still:has(.looks)::after, .still:has(.collection)::after { background: linear-gradient(0deg, #000a, #0008 39%, transparent 77%) }
   .section-head { gap: 10px }
   .section-head a { font-size: 14px }
   .work, .reading, .invitation { margin-top: 70px }
@@ -232,7 +239,7 @@ footer { padding-block: 50px }
   .invitation h2 { font-size: clamp(32px, 8vw, 46px) }
   .invitation .button { min-height: 48px }
   footer { flex-wrap: wrap; gap: 10px; padding: 29px 0 }
-  footer nav { gap: 22px }
+  footer nav { gap: 8px 18px; flex-wrap: wrap; font-size: 13px }
 }
 @media (max-width: 540px) {
   .wordmark { font-size: 15px; gap: 8px }
@@ -257,13 +264,35 @@ footer { padding-block: 50px }
   .credit p { font-size: 15px }
   .section-head a { font-size: 12px }
 }
-.service-note { display: grid; grid-template-columns: 40% 52%; justify-content: space-between; margin-top: clamp(72px, 8vw, 140px) }
-.service-note p { font-size: clamp(23px, 2.1vw, 37px); letter-spacing: -.042em; line-height: 1.26; text-wrap: pretty }
-.service-note p + p { margin-top: .75em }
-.service-note .actions { margin-top: 20px }
+/* The same recorded explanation appears on the article with its transcript. */
+.service-note { display: grid; grid-template-columns: 40% 52%; align-items: center; justify-content: space-between; margin-top: clamp(72px, 8vw, 140px) }
+.service-note h2 { margin-bottom: .52em }
+.service-note p { font-size: clamp(22px, 1.84vw, 32px); letter-spacing: -.037em; line-height: 1.36; text-wrap: pretty }
+.service-note p + p { margin-top: .72em }
+.service-note .actions { margin-top: 22px }
+.service-note figure { grid-area: 1 / 1; width: clamp(226px, 18.6vw, 310px); justify-self: center }
+.service-note figcaption { display: flex; justify-content: space-between }
+.service-note figcaption a { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: var(--ink) }
+.service-note figcaption a:hover { color: var(--accent) }
+.player { display: block; position: relative; border-radius: var(--round); overflow: hidden; aspect-ratio: 9 / 16; width: 100%; border: 0; background: #161616 }
+.player img { height: 100%; object-fit: cover }
+.player span { position: absolute; inset: 0; display: grid; margin: auto; place-items: center; border-radius: 50%; color: #111; background: white; width: 62px; height: 62px }
+.player span svg:not(.mark) { width: 28px; height: 28px }
+.player:hover span { background: var(--accent); color: white }
 .reading > div:first-child a { display: inline-flex; align-items: center; gap: 5px; text-decoration: underline; text-underline-offset: 5px }
 @media (max-width: 740px) {
-  .service-note { grid-template-columns: 100%; row-gap: 22px }
+  .service-note { grid-template-columns: 100%; row-gap: 30px }
+  .service-note figure { grid-area: auto; width: clamp(224px, 66vw, 280px) }
   .service-note .actions { margin-top: 14px; gap: 0 19px }
   .service-note p { font-size: 21px; line-height: 1.35 }
+}
+@media (scripting: none) {
+  .controls, .open-gallery, .hamburger, .tools { display: none }
+  .credit { bottom: var(--inset) }
+}
+@media (scripting: none) and (max-width: 900px) {
+  .mast { flex-wrap: wrap }
+  .menu { width: 100% }
+  .menu nav { position: static; display: flex; gap: 6px 16px; flex-wrap: wrap; padding: 0; box-shadow: none }
+  .menu nav a { font-size: 14px; min-height: 40px; border: none }
 }

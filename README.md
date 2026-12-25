@@ -2,11 +2,11 @@
 
 [klimy.co](https://www.klimy.co/) introduces Klim and his Facebook and Instagram ad management work.
 
-- The home page (`/`) features four expandable cases with stable fragment IDs. Clients can follow an old link directly to its case.
+- The homepage (`/`) pairs the campaign viewer with four expandable cases. Keep the fragment IDs in sync. Clients can follow an old link directly to its case.
 - The profile (`/klim-yadrintsev`) is also the destination for magazine bylines and the old `/bio` URL. The profile lives in the site group. Keep its public URL and Person identifier in sync with `src/content/site.ts`.
 - The service page (`/facebook-ads-agency`) explains the scope, approvals and weekly reporting. The printable example (`/proposal`) uses fictional shop figures. All calculations run in the browser. The fee in the worksheet is editable and the service page quotes individually.
 - Contact (`/apply`) offers Calendly, Instagram and LinkedIn. The email link appears when `EMAIL` is set in `src/content/site.ts`. Article booking links pass the slug as `utm_campaign`.
-- Klimy Magazine (`/magazine`) has its own layout and stylesheet. Each story carries two service blocks.
+- Klimy Magazine (`/magazine`) has its own layout and stylesheet. Each story carries two service blocks. The homepage uses the same click-to-play video component as the magazine and links to the transcript.
 
 The profile, portfolio and service pages live in `src/app/(site)`, the magazine in `src/app/(magazine)`. Each group has its own root layout and stylesheet.
 

@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Player } from "@/components/player";
+import { embedUrl, findVideo, posterOf, videoSchema, watchUrl } from "@/content/videos";
 import { Gallery, type Photo } from "./gallery";
 import { Showcase } from "./showcase";
 import { Case } from "./case";
 import { Arrow, Invitation } from "./site-header";
-import { AUTHOR_PATH, PROFILES, jsonLd, person, publisher, website } from "@/content/site";
+import { AUTHOR_PATH, PROFILES, SITE, jsonLd, person, publisher, website } from "@/content/site";
 
 export const dynamic = "force-static";
 
@@ -36,7 +38,7 @@ function Artwork({ kind, photos }: { kind: string; photos: Photo[] }) {
       {photos.map(photo => (
         <span key={photo.src}>
           <Image unoptimized src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
-            loading={kind === "film" ? "eager" : "lazy"} />
+            loading={kind === "looks" ? "eager" : "lazy"} />
         </span>
       ))}
     </span>
@@ -50,21 +52,25 @@ const court = (
 );
 
 const projects = [
+  { id: "elyts", title: "ELYTS", caption: "We spent about $5 on ads for every $100 in revenue.",
+    artwork: <Artwork kind="looks" photos={looks} /> },
   { id: "allure-video", title: "Allure", caption: "10 sales from a 24-second ad for a Magda Butrym dress.",
     artwork: <Artwork kind="film" photos={[film[2], film[0], film[1]]} /> },
-  { id: "elyts", title: "ELYTS", caption: "Eight years of advertising the fashion retailer I founded.",
-    artwork: <Artwork kind="looks" photos={looks} /> },
   { id: "hong-kong-badminton", title: "Hong Kong Parkview", caption: "From an ad to a conversation about booking a badminton court.",
     artwork: court },
   { id: "allure-catalogue", title: "Allure", caption: "12,438 landing page views from one catalogue on Facebook and Instagram.",
     artwork: <Artwork kind="collection" photos={collection} /> },
 ];
 
+// The full transcript is available in the related story.
+const short = "FJiD2yY2GZM";
+const video = findVideo(short);
+
 export default function Home() {
   return (
     <>
       <section className="intro" aria-labelledby="name">
-        <h1 id="name">I run Facebook<br />&amp; Instagram <span>ads.<svg viewBox="0 0 220 21" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <h1 id="name">I run Facebook <br />&amp; Instagram <span>ads.<svg viewBox="0 0 220 21" fill="none" preserveAspectRatio="none" aria-hidden="true">
           <path d="M5 16C38 8 132 -1 210 7L216 9C138 7 62 15 9 20Z" fill="currentColor" />
         </svg></span></h1>
         <div className="hello">
@@ -91,7 +97,7 @@ export default function Home() {
             <Metric value="$1M+" label="Total ad spend" />
             <Metric value="≈5%" label="Of revenue spent on ads" />
           </>}
-          line="I ran ELYTS for eight years and managed a $1M annual ad budget. We counted completed orders to work out our cost per sale."
+          line="I managed a $1M annual ad budget. To work out our cost per sale, we divided what we spent on ads by the number of completed orders."
           visual={<Artwork kind="looks" photos={looks} />}>
           <div className="context">
             <h2>Founder &amp; CEO</h2>
@@ -105,7 +111,7 @@ export default function Home() {
           </div>
           <div>
             <h2>How we measured it</h2>
-            <p>Our cost per acquisition (CPA) was ad spend divided by completed sales. Across ELYTS, about $5 of every $100 in revenue went to ads.</p>
+            <p>For cost per acquisition (CPA) we counted completed sales. The 5% figure answers a different question. It tells you how much of the retailer’s revenue we spent on advertising across all channels.</p>
           </div>
         </Case>
 
@@ -120,6 +126,7 @@ export default function Home() {
             <h2>Video ad</h2>
             <p>Allure · June 2026</p>
             <a href="https://www.instagram.com/p/DZPuBhEAIIB/">Watch the film <Arrow /></a>
+            <p className="image-note">The original video carries an AI label.</p>
             <Gallery photos={film} title="Magda Butrym · Film stills" />
           </div>
           <div>
@@ -180,8 +187,8 @@ export default function Home() {
       </section>
 
       <section className="service-note">
-        <h2>How I work</h2>
         <div>
+          <h2>How I work</h2>
           <p>Before we run an ad, I’ll ask what you keep from a sale. That tells us how much we can spend to win a customer, including my fee.</p>
           <p>I write the ads, brief your designer and manage the campaigns myself. Every week we’ll look at what you spent and which enquiries turned into sales.</p>
           <div className="actions">
@@ -189,6 +196,13 @@ export default function Home() {
             <Link href="/proposal">See a sample proposal <Arrow /></Link>
           </div>
         </div>
+        <figure>
+          <Player title={video.title} poster={posterOf(short)} watch={watchUrl(short)} embed={embedUrl(short)} />
+          <figcaption>
+            <Link href="/magazine/how-many-ads-per-ad-set">Article &amp; transcript <Arrow /></Link>
+            <span>{video.seconds} sec</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="reading">
@@ -204,7 +218,7 @@ export default function Home() {
       </section>
 
       <Invitation />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@graph": [website, publisher, person] }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@graph": [website, publisher, person, videoSchema(short, SITE + "/")] }) }} />
     </>
   );
 }

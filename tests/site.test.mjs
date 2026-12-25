@@ -33,7 +33,7 @@ test("the homepage shows results with every case closed", () => {
   const intro = html.split('<section class="intro"')[1]?.split("</section>")[0];
   assert.ok(intro);
   const headline = intro.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "");
-  assert.equal(headline, "I run Facebook&amp; Instagram ads.");
+  assert.equal(headline, "I run Facebook &amp; Instagram ads.");
   for (const phrase of ["I’m Klim Yadrintsev", "$1M annual ad budget", "the fashion retailer I founded", "small businesses", "/klim-yadrintsev.jpg", "/facebook-ads-agency", "/klim-yadrintsev"]) {
     assert.ok(intro.includes(phrase), phrase);
   }
@@ -58,17 +58,21 @@ test("the homepage shows results with every case closed", () => {
 test("featured work leads to an existing case and describes the result without JavaScript", () => {
   const reel = html.split('<section class="showcase"')[1]?.split("</section>")[0];
   assert.ok(reel);
-  for (const part of ['href="#allure-video"', 'Allure', '10 sales', '24-second', '/allure-magda-butrym.jpg',
-    '/allure-portrait.webp', '/allure-detail.webp', 'Previous campaign', 'Next campaign']) {
+  for (const part of ['href="#elyts"', 'ELYTS', 'about $5 on ads', '$100 in revenue', '/elyts-street.webp',
+    '/elyts-tailoring.webp', '/elyts-sport.webp', 'Previous campaign', 'Next campaign']) {
     assert.ok(reel.includes(part), part);
   }
-  assert.ok(html.includes('<details id="allure-video">'));
+  assert.ok(html.includes('<details id="elyts">'));
   assert.match(html, /I write the ads, brief your designer and manage the campaigns myself/);
 });
 
 test("the homepage tells search engines who runs the site", () => {
   const { "@graph": graph } = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  assert.deepEqual(graph.map(item => item["@type"]), ["WebSite", "Organization", "Person"]);
+  assert.deepEqual(graph.map(item => item["@type"]), ["WebSite", "Organization", "Person", "VideoObject"]);
+  assert.ok(graph[3].transcript && graph[3].duration === "PT42S");
+  assert.ok(html.includes("youtube.com/shorts/FJiD2yY2GZM"));
+  assert.ok(html.includes('href="/magazine/how-many-ads-per-ad-set"'));
+  assert.doesNotMatch(html, /<iframe/);
   assert.equal(graph[2].image, "https://www.klimy.co/klim-yadrintsev.jpg");
   for (const key of ["name", "url", "logo", "sameAs"]) assert.ok(graph[1][key]?.length, key);
 });
