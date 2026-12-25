@@ -74,6 +74,18 @@ figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color:
 .prose .key ul { margin-top: 12px; padding-left: 20px }
 .pull { margin: 48px 0; padding: 0 0 0 26px; border-left: 4px solid var(--green) }
 .prose .pull p { font-size: clamp(27px, 3.3vw, 36px); line-height: 1.18; letter-spacing: -.02em; font-weight: 500; text-wrap: balance }
+/* Short video beside its summary */
+.video { display: grid; grid-template-columns: 270px 1fr; gap: 28px; align-items: start; margin: 40px 0; font-family: var(--sans) }
+.player { display: block; position: relative; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 14px; overflow: hidden; background: var(--ink) }
+.player img { width: 100%; height: 100%; object-fit: cover }
+.player span { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink) }
+.player:hover span { background: var(--mint) }
+.prose .video h2 { font-family: var(--sans); font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 700; margin: 0 }
+.prose .video p, .video .about { font-size: 16px; line-height: 1.55; margin-top: 12px }
+.prose .video .length { font-size: 14px; color: var(--soft); margin-top: 6px }
+.prose .video .links { display: flex; flex-wrap: wrap; gap: 0 20px }
+.video .links a, .video summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650 }
+.video summary { cursor: pointer; font-size: 16px; text-decoration: underline; text-underline-offset: 3px }
 .table { overflow-x: auto; margin: 32px 0; font-family: var(--sans) }
 table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums }
 th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule) }
@@ -133,5 +145,5 @@ thead th { border-bottom: 2px solid var(--ink); font-weight: 700 }
   .colophon { display: block }
   .bars .row { grid-template-columns: 1fr; gap: 5px }
 }
-@media (max-width: 560px) { .prose .offer-box ul { grid-template-columns: 1fr; gap: 16px } .plug { flex-direction: column; align-items: flex-start; gap: 14px } }
+@media (max-width: 560px) { .video { grid-template-columns: 1fr } .player { max-width: 320px; margin-inline: auto } .prose .offer-box ul { grid-template-columns: 1fr; gap: 16px } .plug { flex-direction: column; align-items: flex-start; gap: 14px } }
 @media (max-width: 460px) { .calc .inputs { grid-template-columns: 1fr } .calc, .offer-box { padding: 22px } }

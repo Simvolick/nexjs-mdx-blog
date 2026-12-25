@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Card } from "@/components/cards";
-import { Offer, Plug } from "@/components/story-blocks";
+import { Offer, Plug, Video } from "@/components/story-blocks";
 import { articlePath, articles, findArticle, longDate, TOPICS } from "@/content/articles";
+import { videoSchema } from "@/content/videos";
 import { AUTHOR, AUTHOR_PATH, jsonLd, MAGAZINE, person, publisher, SITE } from "@/content/site";
 
 export const dynamicParams = false;
@@ -59,7 +60,10 @@ export default async function Story({ params }: Props) {
         <figcaption>{article.hero.credit}</figcaption>
       </figure>
       <div className="prose">
-        <Body components={{ Plug: ({ children }: { children: ReactNode }) => <Plug page={article.slug}>{children}</Plug> }} />
+        <Body components={{
+          Plug: ({ children }: { children: ReactNode }) => <Plug page={article.slug}>{children}</Plug>,
+          Video: ({ children }: { children?: ReactNode }) => article.video && <Video id={article.video}>{children}</Video>,
+        }} />
         <Offer page={article.slug} {...article.offer} />
       </div>
       <aside className="author-box">
@@ -79,7 +83,9 @@ export default async function Story({ params }: Props) {
           datePublished: article.published, dateModified: article.updated ?? article.published,
           author: person, publisher, articleSection: topic.name, inLanguage: "en",
           isPartOf: { "@id": `${SITE}/magazine#blog` },
+          ...(article.video && { video: { "@id": `${url}#video` } }),
         },
+        ...(article.video ? [videoSchema(article.video, url)] : []),
         {
           "@type": "BreadcrumbList", itemListElement: [
             [MAGAZINE, `${SITE}/magazine`], [topic.name, `${SITE}/magazine/topic/${article.topic}`], [article.title, url],

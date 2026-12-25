@@ -159,6 +159,22 @@ test("every story sells the service and names its author", async () => {
   }
 });
 
+test("a story about a video plays it on request, shows its words and describes it to Google", async () => {
+  const stories = (await pages()).filter(({ html }) => html.includes('<aside class="video"'));
+  assert.ok(stories.length >= 5, "video stories");
+  for (const { path, html } of stories) {
+    const id = html.match(/youtube\.com\/shorts\/([\w-]{11})/)?.[1];
+    assert.ok(id, path + " links to the video");
+    assert.ok(!html.includes("<iframe"), path + " loads nothing from YouTube before play");
+    assert.match(html, /<details[^>]*>.*?<summary>/s, path + " transcript");
+    const graph = Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)).flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);
+    const video = graph.find((node) => node["@type"] === "VideoObject");
+    assert.ok(video?.embedUrl.endsWith(id) && video.transcript && video.uploadDate, path + " VideoObject");
+    const poster = await fetch(origin + new URL(video.thumbnailUrl).pathname);
+    assert.equal(poster.status, 200, path + " poster");
+  }
+});
+
 test("the contact page offers a call and a message", async () => {
   for (const path of ["/apply", "/apply?start=1"]) {
     const page = (await (await fetch(origin + path)).text()).split("<script>self.__next_f")[0];

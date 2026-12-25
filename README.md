@@ -23,7 +23,13 @@ pnpm dev
 2. Add a 1600×900 image without text to `public/magazine/`.
 3. Add an entry to `src/content/articles.ts`. The first entry leads the magazine. Set `published` to the day it goes live, and `updated` only after a real change.
 
-Components available in MDX: `KeyPoints`, `Pull`, `Bars`, `Figure`, `Plug` and `BreakEven`. The sitemap, RSS feed, topic pages, metadata and structured data follow from the entry.
+Components available in MDX: `KeyPoints`, `Pull`, `Bars`, `Figure`, `Plug`, `Video` and `BreakEven`. The sitemap, RSS feed, topic pages, metadata and structured data follow from the entry.
+
+### An article about a video
+
+1. Add the video to `src/content/videos.json` under its YouTube id, with what Klim says in it word for word.
+2. Save a 720×1280 poster as `public/magazine/video/<id>.jpg`.
+3. Set `video: "<id>"` in the article’s entry and put `<Video>One or two sentences.</Video>` in the text. The page adds the player, the transcript, the links and the `VideoObject` data. Nothing loads from YouTube until a reader presses play.
 
 Use only figures from Klim’s own accounts, labelled with dates, or facts linked to their source.
 

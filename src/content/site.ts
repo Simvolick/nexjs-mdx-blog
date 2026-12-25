@@ -3,6 +3,7 @@ export const MAGAZINE = "Klimy Magazine";
 export const AUTHOR = "Klim Yadrintsev";
 export const AUTHOR_PATH = "/klim-yadrintsev";
 export const BOOKING = "https://calendly.com/klimyadrintsev/meeting";
+export const INSTAGRAM = "https://www.instagram.com/klimyadrintsev/";
 export const INSTAGRAM_DM = "https://ig.me/m/klimyadrintsev";
 /** Public contact address. Email links stay hidden while this is empty. */
 export const EMAIL: string = "";
@@ -15,7 +16,8 @@ export const START = "Start working with me";
 
 export const PROFILES = [
   "https://www.linkedin.com/in/klim-yadrintsev/",
-  "https://www.instagram.com/klimyadrintsev/",
+  INSTAGRAM,
+  "https://www.youtube.com/@KlimYadrintsev",
 ];
 
 export const person = {
