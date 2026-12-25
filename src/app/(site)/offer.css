@@ -2,6 +2,7 @@
 .essay, .legal, .spread > div:first-child p { font-size: clamp(17px, 1.38vw, 21px); line-height: 1.58; letter-spacing: -.023em }
 .essay > p + p, .spread > div:first-child p { margin-top: 1em }
 .essay p a, .briefing a, .legal a, figcaption a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em }
+.essay h2[id] { scroll-margin-top: 32px }
 .essay h2, .legal h2 { font-size: clamp(30px, 2.7vw, 46px); margin: 1.45em 0 .48em; letter-spacing: -.042em }
 .essay h3 { font-size: clamp(22px, 1.85vw, 30px); line-height: 1.18; letter-spacing: -.038em; margin-bottom: .48em }
 .essay p + h3 { margin-top: 1.72em }
@@ -33,6 +34,8 @@
 .spread:last-of-type { padding-bottom: 0 }
 .apply { grid-template-columns: 21% 72%; max-width: 1000px }
 .apply img { border-radius: 50% }
+.apply aside a { display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 590; min-height: 44px; margin-top: 10px }
+.apply aside p { color: var(--soft); font-size: 15px; line-height: 1.45; text-wrap: pretty }
 .apply h1 { font-size: clamp(50px, 6.2vw, 94px); text-wrap: pretty }
 .apply .lead { margin-bottom: 28px }
 .apply .small { margin-top: 25px }
@@ -84,7 +87,9 @@
   .profile aside h2 { grid-column: span 2; margin: 7px 0 0; font-size: clamp(20px, 5.7vw, 30px) }
   .profile aside a { font-size: 14px; margin: 0; width: fit-content }
   .profile h1 { font-size: clamp(48px, 12vw, 84px) }
-  .apply img { width: 90px }
+  .apply aside { display: grid; grid-template-columns: 24% 1fr; gap: 16px; align-items: center }
+  .apply aside a { margin: 0; min-height: 36px; font-size: 17px }
+  .apply aside p { font-size: 14px }
   .apply h1 { font-size: 12vw }
   .spread { grid-template-columns: 100%; gap: 24px; padding: 42px 0 }
   .spread h2 { font-size: 34px }

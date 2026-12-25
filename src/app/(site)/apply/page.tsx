@@ -17,15 +17,21 @@ export default async function Apply({ searchParams }: Props) {
   const start = (await searchParams).start === "1";
   return (
     <section className="apply">
-      <Image src="/klim-yadrintsev.jpg" width={114} height={114} unoptimized alt="Klim Yadrintsev" />
+      <aside>
+        <Image src="/klim-yadrintsev.jpg" width={210} height={210} unoptimized alt="" />
+        <div>
+          <Link href="/klim-yadrintsev">Klim Yadrintsev <Arrow /></Link>
+          <p>I founded ELYTS and managed its $1M annual ad budget.</p>
+        </div>
+      </aside>
       <div className="essay">
-        <h1>{start ? START : <>Let’s talk about <em>your ads.</em></>}</h1>
+        <h1>{start ? START : "Book a call with me"}</h1>
         <p className="lead">{start
           ? "We’ll agree on a plan and a price in writing before I run anything."
-          : "The first call is free and takes 30 minutes. We’ll work out what you can spend to win a customer and what to try first."}</p>
-        <a className="button" href={bookingFrom(start ? "start" : "apply")}>Choose a time on Calendly <Arrow /></a>
+          : "Bring one ad or a link to your business. In 30 minutes, we’ll work out who to reach, what to say to them and how much you can spend to win a customer. The call is free."}</p>
+        <a className="button" href={bookingFrom(start ? "start" : "apply")}>Choose a time <Arrow /></a>
         <h2>Prefer to write?</h2>
-        <p>Send me a link to your shop or website and tell me what you’d like to sell more of. A couple of lines is plenty.</p>
+        <p>Tell me what you sell and who usually buys it. A couple of lines is plenty.</p>
         <div className="actions">
           <a href={INSTAGRAM_DM}>Message me on Instagram <Arrow /></a>
           <a href={PROFILES[0]}>Find me on LinkedIn <Arrow /></a>

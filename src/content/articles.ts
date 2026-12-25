@@ -670,9 +670,9 @@ export const articles: Article[] = [
   {
     slug: "good-roas-for-meta-ads",
     seoTitle: "Good ROAS for Meta Ads: How to Work Out Your Own",
-    title: "The 10× on my homepage was ten sales",
-    dek: "It’s true and I’m proud of it. It also tells you nothing about the return you need, so I made a calculator for that.",
-    description: "A good ROAS for Meta ads depends on your margin and returns. Work out your break-even number with a free calculator and see why 10× can mislead.",
+    title: "What’s a good return on Facebook ads for your shop?",
+    dek: "At Allure, our dress ad brought in $10 for every $1 we spent. Use your own margin and return rate to see what your ads need to earn.",
+    description: "What is a good ROAS for Meta ads? Use your own margin and returns to work out your break-even point and see how I judged a 10× return at Allure.",
     topic: "opinion",
     also: [
       "facebook-ads",
@@ -705,6 +705,7 @@ export const articles: Article[] = [
     topic: "facebook-ads",
     keyword: "facebook ads vs instagram ads",
     published: "2026-12-22",
+    updated: "2026-12-25",
     minutes: 4,
     hero: {
       src: "/magazine/catalogue-looks.jpg",
@@ -730,6 +731,7 @@ export const articles: Article[] = [
     topic: "facebook-ads",
     keyword: "facebook ads for clothing brands",
     published: "2026-12-22",
+    updated: "2026-12-25",
     minutes: 7,
     hero: {
       src: "/magazine/fashion-plates.jpg",
@@ -786,7 +788,7 @@ export const articles: Article[] = [
     ],
     keyword: "fashion ecommerce consultant",
     published: "2026-12-22",
-    updated: "2026-12-23",
+    updated: "2026-12-25",
     minutes: 6,
     hero: {
       src: "/magazine/masked-ball.jpg",

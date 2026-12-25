@@ -43,8 +43,8 @@ test("the homepage shows results with every case closed", () => {
   assert.deepEqual(items.map(item => item[1]), ["elyts", "allure-video", "allure-catalogue", "hong-kong-badminton"]);
   const visible = [
     ["ELYTS", "$1M+", "≈5%", "$1M annual ad budget", "cost per sale"],
-    ["Magda Butrym", "10×", ">10<", "Sales"],
-    ["+129%", "12,438", "Instagram", "Facebook"],
+    ["Magda Butrym", "10×", "Return on ad spend"],
+    ["Allure", "Catalogue ads", "Shop the look", "direct link"],
     ["Hong Kong Parkview", "Badminton", "WhatsApp", "CRM"],
   ];
   items.forEach(([, id, summary], index) => {
@@ -80,8 +80,8 @@ test("the homepage tells search engines who runs the site", () => {
 test("each case has a share link and a specific account of the work", () => {
   const cases = [
     ["elyts", "cost per acquisition (CPA)", "ELYTS · Summer 2020", "elyts-tailoring.webp"],
-    ["allure-video", "Instagram Direct", "instagram.com/p/DZPuBhEAIIB/", "acquisition", "10"],
-    ["allure-catalogue", "24 Jul – 19 Dec 2026", "28.86", "12.59"],
+    ["allure-video", "Instagram Direct", "instagram.com/p/DZPuBhEAIIB/", "every $1", "$10 in sales"],
+    ["allure-catalogue", "24 Jul – 19 Dec 2026", "Sporty", "/magazine/facebook-ads-vs-instagram-ads"],
     ["hong-kong-badminton", "WhatsApp", "CRM", "hongkongparkview.com/events/multipurpose-court/"],
   ];
   for (const [id, ...content] of cases) {
@@ -94,12 +94,14 @@ test("each case has a share link and a specific account of the work", () => {
   assert.equal(html.match(/<dialog /g)?.length, 3);
 });
 
-test("catalogue comparison uses unrounded rates across the two placements", () => {
+test("catalogue placement data stays in the analysis and is calculated from unrounded rates", async () => {
   const instagram = 6042 / 209366;
   const facebook = 6396 / 507976;
-  assert.ok(html.includes("+" + Math.round((instagram / facebook - 1) * 100) + "%"));
-  assert.ok(html.includes((6042 + 6396).toLocaleString("en-US")));
-  for (const rate of [instagram, facebook]) assert.ok(html.includes((rate * 1000).toFixed(2)));
+  const comparison = await (await fetch(origin + "/magazine/facebook-ads-vs-instagram-ads")).text();
+  assert.ok(comparison.includes(Math.round((instagram / facebook - 1) * 100) + "%"));
+  assert.ok(comparison.includes((6042 + 6396).toLocaleString("en-US")));
+  for (const rate of [instagram, facebook]) assert.ok(comparison.includes((rate * 1000).toFixed(2)));
+  assert.doesNotMatch(html, /12,438|landing page views|small sample|bigger budget would bring/i);
 });
 
 test("sharing image, portrait and case images are publicly served", async () => {
@@ -193,6 +195,27 @@ test("the profile, management and proposal pages are linked and distinct", async
   }
 });
 
+test("magazine navigation and booking proof give readers a way back to the source", async () => {
+  const all = await pages();
+  const profile = all.find(page => page.path === "/klim-yadrintsev").html;
+  assert.match(profile, /id="elyts-messaging"/);
+  assert.match(profile, /https:\/\/mindbox.ru\/journal\/cases\/elyts\//);
+  assert.match(profile, /March 2018 to December 2020/);
+  for (const { path, html } of all) {
+    assert.doesNotMatch(html, /\b(?:ten|10) sales\b/i, path);
+    if (!path.startsWith("/magazine")) continue;
+    assert.match(html.split("</header>")[0], /href="\/"[^>]*>.*?Home<\/a>/, path);
+    assert.match(html.split("<footer")[1], /href="\/">Home<\/a>/, path);
+    if (!path.startsWith("/magazine/") || path.startsWith("/magazine/topic/")) continue;
+    const offer = html.split('<aside class="offer-box"')[1]?.split("</aside>")[0];
+    assert.ok(offer, path);
+    for (const phrase of ["$1M", "ELYTS", "10×", "return on ad spend", "25%", "customer messaging", "/#allure-video", "/#elyts", "/klim-yadrintsev#elyts-messaging"]) {
+      assert.ok(offer.includes(phrase), path + " missing " + phrase);
+    }
+    assert.doesNotMatch(offer, /12,438|site visits|in five months/, path);
+  }
+});
+
 test("every story sells the service and names its author", async () => {
   const stories = (await pages()).filter(({ path }) => /^\/magazine\/(?!topic)./.test(path));
   assert.ok(stories.length >= 7);
@@ -226,6 +249,7 @@ test("a story about a video plays it on request, shows its words and describes i
 test("the contact page offers a call and a message", async () => {
   for (const path of ["/apply", "/apply?start=1"]) {
     const page = (await (await fetch(origin + path)).text()).split("<script>self.__next_f")[0];
+    assert.ok(page.includes('$1M annual ad budget') && page.includes('ELYTS'), path);
     assert.ok(page.includes('href="https://calendly.com/klimyadrintsev/meeting?'), path);
     assert.ok(page.includes('href="https://ig.me/m/klimyadrintsev"'), path);
     assert.doesNotMatch(page, /<form|mailto:"/, path);

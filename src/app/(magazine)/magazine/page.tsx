@@ -19,7 +19,7 @@ export default function Magazine() {
       <h1>{title}</h1>
       {first && <Card article={first} lead />}
       <aside className="service">
-        <p><strong>I run Meta ads for owners of small businesses.</strong> Before that I managed a $1M annual ad budget at my own company. The call is free and you get a full strategy for your ads.</p>
+        <p><strong>I run Meta ads for owners of small businesses.</strong> I managed a $1M annual ad budget at ELYTS, the fashion retailer I founded. On our call we’ll work out which customers to reach first.</p>
         <Link href="/apply">{CALL}</Link>
       </aside>
       <div className="grid">{rest.map((article) => <Card key={article.slug} article={article} />)}</div>

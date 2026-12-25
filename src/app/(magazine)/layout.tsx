@@ -24,7 +24,8 @@ export default function MagazineLayout({ children }: { children: React.ReactNode
         <a className="skip" href="#content">Skip to content</a>
         <header className="masthead">
           <Link className="title" href="/magazine">{MAGAZINE}</Link>
-          <nav aria-label="Topics">
+          <nav aria-label="Magazine navigation">
+            <Link href="/" className="home"><span aria-hidden="true">←</span> Home</Link>
             {topics.map((topic) => <Link key={topic} href={`/magazine/topic/${topic}`}>{TOPICS[topic].name}</Link>)}
           </nav>
           <Link className="book" href="/apply">Book a call</Link>
@@ -32,7 +33,7 @@ export default function MagazineLayout({ children }: { children: React.ReactNode
         <main id="content">{children}</main>
         <footer className="colophon">
           <p>{MAGAZINE} is written by <Link href={AUTHOR_PATH}>Klim Yadrintsev</Link>, who runs <Link href="/facebook-ads-agency">Facebook and Instagram ads for small businesses</Link>.</p>
-          <nav aria-label="Footer"><Link href="/">Work</Link><a href="/feed.xml">RSS</a><Link href="/privacy">Privacy</Link></nav>
+          <nav aria-label="Footer"><Link href="/">Home</Link><a href="/feed.xml">RSS</a><Link href="/privacy">Privacy</Link></nav>
         </footer>
       </body>
     </html>

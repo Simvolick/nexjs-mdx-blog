@@ -40,10 +40,14 @@ export default function AuthorPage() {
             </div>
             <figcaption>Three looks from our ELYTS newsletter, 15 June 2020.</figcaption>
           </figure>
+          <h2 id="elyts-messaging">Bringing shoppers back</h2>
+          <p>Somebody who’d saved a jacket to their wish list had already told us what they liked. We could write to them about that jacket instead of sending everyone the same collection.</p>
+          <p>We used email, WhatsApp and browser notifications at ELYTS. From March 2018 to December 2020, <a href="https://mindbox.ru/journal/cases/elyts/">Mindbox attributed an average of 25% of our online revenue</a> to those campaigns. That figure includes our regular newsletters and the messages we sent based on what each shopper did.</p>
+          <h2>What shoppers searched for</h2>
           <p>My next job overlapped with ELYTS. From 2022 to 2025 I was CEO of Querion.ai, where we built search software for online stores. When you typed “navy blazer” into a shop’s search bar, we helped decide which products you’d see first.</p>
 
           <h2>Two shops, one summer</h2>
-          <p>In June 2026 I ran <Link href="/#allure-video">a short film of a dress</Link> for Allure, our boutique in Saint-Jean-Cap-Ferrat. The ad opened a conversation on Instagram. Ten sales brought in ten times what we spent on ads.</p>
+          <p>In June 2026 I ran <Link href="/#allure-video">a short film of a dress</Link> for Allure, our boutique in Saint-Jean-Cap-Ferrat. The ad opened a conversation on Instagram. For every $1 we spent on the ad, we made $10 in sales.</p>
           <p>That same summer I spent $673.21 advertising another shop of mine, Sfilato. Meta counted 1,333 link clicks between 23 June and 22 July. Shopify recorded zero orders from any source in the store report for 1 to 23 July.</p>
           <p>I still can’t tell you why nobody bought. I was running eight ad sets and hadn’t written down how much I was prepared to lose. Today I’d set that limit first, then pick up my phone and buy something from my own shop.</p>
           <Link className="read-on" href="/magazine/facebook-ads-clicks-but-no-sales">Read what happened at Sfilato →</Link>

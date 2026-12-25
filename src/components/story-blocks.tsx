@@ -76,12 +76,12 @@ export const Offer = ({ page, title, text }: { page: string; title: string; text
     <h2>{title}</h2>
     <p>{text}</p>
     <ul>
-      <li><strong>$1M</strong>annual ad budget managed at ELYTS, the retailer I founded</li>
-      <li><strong>10×</strong>return from one film for our boutique Allure: ten sales</li>
-      <li><strong>12,438</strong>site visits from one Allure catalogue ad in five months</li>
+      <li><Link href="/#elyts"><strong>$1M</strong>annual ad budget I managed at ELYTS, the retailer I founded</Link></li>
+      <li><Link href="/#allure-video"><strong>10×</strong>return on ad spend for Allure’s Magda Butrym campaign in June 2026</Link></li>
+      <li><Link href="/klim-yadrintsev#elyts-messaging"><strong>25%</strong>of ELYTS online revenue attributed to customer messaging on average, 2018–2020</Link></li>
     </ul>
-    <p>I run the campaigns myself and plan the photos and video with you. The ad account stays yours, and I send you a short update once a week.</p>
-    <p className="gift">The call is free. {CALL_GIFT}</p>
-    <div><a className="go" href={bookingFrom(page)}>{CALL}</a><a href={INSTAGRAM_DM}>Message me on Instagram</a><Link href="/apply?start=1">Or start working with me</Link></div>
+    <p>I’ll show you how I’d write an ad for one specific customer and test whether it brings in more orders per 1,000 visitors.</p>
+    <p className="gift">{CALL_GIFT}</p>
+    <div><a className="go" href={bookingFrom(page)}>{CALL}</a><a href={INSTAGRAM_DM}>Message me on Instagram</a><Link href="/apply?start=1">Start working with me</Link></div>
   </aside>
 );

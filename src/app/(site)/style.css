@@ -100,6 +100,7 @@ summary::-webkit-details-marker { display: none }
 .category, .metric > span { font-size: 14px; color: var(--soft); line-height: 1.35 }
 .result { display: flex; gap: 7%; align-items: flex-start }
 .metric { display: grid; gap: 5px; max-width: 51% }
+.metric:only-child { max-width: 100% }
 .metric strong, .route { font-size: clamp(24px, 2vw, 38px); font-weight: 510; line-height: 1.15; letter-spacing: -.035em }
 .route { white-space: nowrap }
 .toggle { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 540 }
@@ -116,10 +117,6 @@ summary:hover .plus, details[open] .plus { color: white; background: var(--ink) 
 .story a, .open-gallery { font-size: 14px; font-weight: 550; display: flex; width: fit-content; align-items: center; gap: 6px; min-height: 38px; margin-top: 6px; text-decoration: underline; text-underline-offset: 4px }
 .story .copy { grid-column: 1 / -1; text-decoration: none; color: var(--accent) }
 .image-note { font-size: 13px; margin-top: 4px }
-.comparison div { display: grid; grid-template-columns: 77px 1fr 46px; align-items: center; gap: 8px; margin: 10px 0; font-size: 14px }
-.comparison i { height: 10px; background: var(--accent) }
-.comparison div + div i { width: calc(12.59 / 28.86 * 100%); background: #9cade2 }
-.comparison b { text-align: right; font-weight: 540 }
 dialog { width: min(94vw, 680px); max-width: 100vw; margin: auto; padding: 0; background: transparent; border: 0; color: white; overscroll-behavior: contain }
 dialog::backdrop { background: #12100ff5 }
 .toolbar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 6px; font-size: 14px }

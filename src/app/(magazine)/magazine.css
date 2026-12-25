@@ -17,6 +17,8 @@ a { color: inherit; text-decoration: none }
 .masthead .title { font-family: var(--serif); font-weight: 700; font-size: 27px; letter-spacing: -.025em; white-space: nowrap }
 .masthead nav { display: flex; gap: 24px; font-size: 14px; font-weight: 600; margin-right: auto }
 .masthead nav a, .colophon a, .kicker a { display: inline-flex; align-items: center; min-height: 44px }
+.masthead .home { gap: 5px; font-weight: 750; color: var(--green) }
+.masthead .home span { font-size: 19px; line-height: 1 }
 .masthead nav a:hover { text-decoration: underline; text-underline-offset: 5px }
 .book { font-size: 14px; font-weight: 700; background: var(--ink); color: #fff; border-radius: 30px; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; white-space: nowrap }
 .book:hover { background: var(--green) }
@@ -118,6 +120,9 @@ thead th { border-bottom: 2px solid var(--ink); font-weight: 700 }
 .offer-box a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 650; font-size: 16px; text-decoration: underline; text-underline-offset: 4px }
 .offer-box .go { padding: 0 24px; border-radius: 30px; background: var(--mint); color: #0a0b0c; font-weight: 750; text-decoration: none }
 .offer-box .go:hover { background: #fff }
+.prose .offer-box li a { display: block; font: inherit; color: inherit; text-decoration: none }
+.prose .offer-box li a:is(:hover, :focus-visible) strong { color: white; text-decoration: underline; text-underline-offset: 5px }
+.offer-box a:focus-visible { outline-color: var(--mint) }
 .plug { font-family: var(--sans); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #e9f7ef; border-radius: 12px; padding: 20px 24px; margin: 40px 0; font-size: 16px; line-height: 1.5; font-weight: 550 }
 .plug a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 30px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 700 }
 .plug a:hover { background: var(--green) }
@@ -130,11 +135,11 @@ thead th { border-bottom: 2px solid var(--ink); font-weight: 700 }
 .colophon { border-top: 1px solid var(--ink); padding: 28px 0 48px; font-family: var(--sans); font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 24px; color: var(--soft) }
 .colophon p a { display: inline; color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
 .colophon nav { display: flex; gap: 22px }
-@media (max-width: 860px) {
+@media (max-width: 940px) {
   .masthead { flex-wrap: wrap; gap: 0 16px; padding-top: 12px }
   .masthead .title { margin-right: auto; font-size: 23px }
   .book { padding: 0 15px }
-  .masthead nav { order: 3; width: 100%; gap: 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap }
+  .masthead nav { order: 3; width: 100%; justify-content: space-between; gap: 0 12px; max-width: 480px; font-size: clamp(12px, 3.6vw, 14px); white-space: nowrap }
   .lead { grid-template-columns: 1fr; gap: 20px; padding-top: 20px }
   .grid { grid-template-columns: 1fr; gap: 36px; padding-bottom: 52px }
   .service { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px }
@@ -144,6 +149,13 @@ thead th { border-bottom: 2px solid var(--ink); font-weight: 700 }
   .calc dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
   .colophon { display: block }
   .bars .row { grid-template-columns: 1fr; gap: 5px }
+}
+@media (max-width: 360px) {
+  .masthead { gap: 0 8px }
+  .masthead .title { font-size: 21px }
+  .masthead .book { font-size: 13px; padding-inline: 12px }
+  .masthead nav { gap: 0 6px; flex-wrap: wrap }
+  .masthead .home { gap: 3px }
 }
 @media (max-width: 560px) { .video { grid-template-columns: 1fr } .player { max-width: 320px; margin-inline: auto } .prose .offer-box ul { grid-template-columns: 1fr; gap: 16px } .plug { flex-direction: column; align-items: flex-start; gap: 14px } }
 @media (max-width: 460px) { .calc .inputs { grid-template-columns: 1fr } .calc, .offer-box { padding: 22px } }

@@ -54,11 +54,11 @@ const court = (
 const projects = [
   { id: "elyts", title: "ELYTS", caption: "We spent about $5 on ads for every $100 in revenue.",
     artwork: <Artwork kind="looks" photos={looks} /> },
-  { id: "allure-video", title: "Allure", caption: "10 sales from a 24-second ad for a Magda Butrym dress.",
+  { id: "allure-video", title: "Allure", caption: "10× return on ad spend from a 24-second film of a Magda Butrym dress.",
     artwork: <Artwork kind="film" photos={[film[2], film[0], film[1]]} /> },
   { id: "hong-kong-badminton", title: "Hong Kong Parkview", caption: "From an ad to a conversation about booking a badminton court.",
     artwork: court },
-  { id: "allure-catalogue", title: "Allure", caption: "12,438 landing page views from one catalogue on Facebook and Instagram.",
+  { id: "allure-catalogue", title: "Allure", caption: "How I turned a Sporty & Rich outfit into a shoppable ad.",
     artwork: <Artwork kind="collection" photos={collection} /> },
 ];
 
@@ -116,10 +116,7 @@ export default function Home() {
         </Case>
 
         <Case id="allure-video" brand="Allure" category="Magda Butrym"
-          result={<>
-            <Metric value="10" label="Sales" />
-            <Metric value="10×" label="Return on ad spend" />
-          </>}
+          result={<Metric value="10×" label="Return on ad spend" />}
           line="I ran a 24-second film of a Magda Butrym dress for our boutique in Saint-Jean-Cap-Ferrat. Shoppers could ask us about their size right from the ad."
           visual={<Artwork kind="film" photos={film} />}>
           <div className="context">
@@ -134,18 +131,15 @@ export default function Home() {
             <p>I ran the film on Facebook and Instagram. A tap opened Instagram Direct, where shoppers could ask us about stock, shipping or returns.</p>
           </div>
           <div>
-            <h2>Sales and acquisition costs</h2>
-            <p>For every $10 we spent on ads, we took $100 in sales before costs. Ten sales is a small sample. I wouldn’t use it to predict what a bigger budget would bring in.</p>
-            <Link href="/magazine/good-roas-for-meta-ads">What the 10× leaves out →</Link>
+            <h2>Sales from the ad</h2>
+            <p>For every $1 we spent on Facebook and Instagram ads, the boutique made $10 in sales.</p>
+            <Link href="/magazine/good-roas-for-meta-ads">Calculate your break-even return →</Link>
           </div>
         </Case>
 
         <Case id="allure-catalogue" brand="Allure" category="Catalogue ads"
-          result={<>
-            <Metric value="+129%" label="Instagram visits per 1,000 impressions vs Facebook" />
-            <Metric value="12,438" label="Total landing page views" />
-          </>}
-          line="Instagram brought 29 page views per 1,000 impressions. Facebook brought 13, but showed the ad more than twice as often."
+          result={<span className="route">Shop the look</span>}
+          line="A shopper who likes the T-shirt in a photo shouldn’t have to search the whole shop to find it. I put each piece, its price and a direct link in the ad."
           visual={<Artwork kind="collection" photos={collection} />}>
           <div className="context">
             <h2>Meta Ads</h2>
@@ -154,14 +148,13 @@ export default function Home() {
             <Gallery photos={collection} title="Allure · Opening look and catalogue examples" />
           </div>
           <div>
-            <h2>How the ad worked</h2>
-            <p>We opened with a Sporty &amp; Rich outfit. Shoppers could swipe to see each piece with its price and a link to the shop.</p>
+            <h2>Why I used a catalogue</h2>
+            <p>For the Magda Butrym dress, a shopper might want to ask us about fit. For a Sporty &amp; Rich T-shirt, I wanted her to be able to pick a size and buy it straight away.</p>
           </div>
-          <div className="comparison">
-            <h2>Landing page views per 1,000 impressions</h2>
-            <div><span>Instagram</span><i /><b>28.86</b></div>
-            <div><span>Facebook</span><i /><b>12.59</b></div>
-            <Link href="/magazine/facebook-ads-vs-instagram-ads">See the full breakdown →</Link>
+          <div>
+            <h2>One ad on two platforms</h2>
+            <p>I used the same outfit and product photos on Facebook and Instagram so I could compare how shoppers responded on each platform.</p>
+            <Link href="/magazine/facebook-ads-vs-instagram-ads">See the comparison →</Link>
           </div>
         </Case>
 
